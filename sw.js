@@ -27,3 +27,8 @@ self.addEventListener('fetch', event => {
       .catch(() => caches.match(event.request))
   );
 });
+884.jpg
+886.jpg
+888.jpg
+890.jpg
+896.jpg
