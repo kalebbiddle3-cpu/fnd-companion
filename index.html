@@ -608,4 +608,108 @@ function summary(){
   const now = Date.now(), d30 = l.filter(e => now - e.ts < 30*864e5);
   const c = t => d30.filter(e => e.type === t).length;
   let s = `FND Companion – symptom log\nLast 30 days: ${c('tremor')} tremor episodes, ${c('seizure')} seizures,${c('warning')} warnings without a seizure.\n\n`;
-  s += l.map(e => `${fmtDate(e.ts)} –${TYPES[e.type]?.label||e.type}${e.sev?`, severity ${e.sev}/5`:''}${e.dur
+  s += l.map(e => `${fmtDate(e.ts)} –${TYPES[e.type]?.label||e.type}${e.sev?`, severity ${e.sev}/5`:''}${e.dur ?`, ${e.dur}`:''}${e.trig?`, trigger: ${e.trig}`:''}${e.helped?`, helped: ${e.helped}`:''}${e.note?`, note: ${e.note}`:''}`).join('\n');
+  return s;
+}
+async function shareText(){
+  const text = summary();
+  try {
+    const file = new File([csv()], 'fnd-symptom-log.csv', {type:'text/csv'});
+    if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({title:'FND symptom log', text, files:[file]}); return; }
+    if (navigator.share) { await navigator.share({title:'FND symptom log', text}); return; }
+  } catch(err){ if (err && err.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text); toast('Summary copied – paste it anywhere'); }
+  catch(e){ app.insertAdjacentHTML('beforeend', `<label>Copy this:</label><textarea style="min-height:200px">${esc(text)}</textarea>`); }
+}
+function downloadCSV(){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv()], {type:'text/csv'}));
+  a.download = 'fnd-symptom-log-' + new Date().toISOString().slice(0,10) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+  toast('CSV downloaded');
+}
+function exportBackup(){
+  const data = {version:1, exportedAt:new Date().toISOString(), log:logs(), favs:favs(), contact:contact(), emergency:LS.get('emergency', null), username:userName()};
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:'application/json'}));
+  a.download = 'fnd-companion-backup-' + new Date().toISOString().slice(0,10) + '.json'; document.body.appendChild(a); a.click(); a.remove();
+  toast('Backup downloaded ✓');
+}
+function importBackup(input){
+  const file = input.files && input.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const data = JSON.parse(r.result);
+      if (!data || !Array.isArray(data.log)) throw new Error('Invalid backup');
+      LS.set('log', data.log);
+      if (Array.isArray(data.favs)) LS.set('favs', data.favs);
+      if (data.contact && typeof data.contact === 'object') LS.set('contact', data.contact);
+      if (data.emergency && typeof data.emergency === 'object') LS.set('emergency', data.emergency);
+      if (typeof data.username === 'string') LS.set('username', data.username);
+      logView(); toast('Backup restored ✓');
+    } catch(e){ toast('Could not read backup file'); }
+  };
+  r.readAsText(file);
+  input.value = '';
+}
+
+function saved(){
+  header('Saved exercises'); setTab('t-saved');
+  const f = favs().map(exById).filter(Boolean);
+  app.innerHTML = f.length ? `<p class="muted">Your go-to exercises, one tap away.</p>` + f.map(e => `<button class="ex" onclick="location.hash='#/ex/${e.id}'"><span class="t">⭐ ${esc(e.title)}</span>${e.mins?`<span class="pill">${e.mins} min</span>`:''}</button>`).join('')
+    : `<div class="card"><p>Nothing saved yet.</p><p class="muted">Tap ☆ on any exercise that helps, and it will appear here.</p></div>`;
+}
+
+function about(){
+  header('About & settings'); setTab('t-about');
+  const c = contact(), em = emergency(), es = LS.get('emergency', {}) || {};
+  app.innerHTML = `<div class="card"><h2 style="margin-top:0">Important</h2>
+  <p>This app shares general information from FND specialists and charities. It is <b>not medical advice</b> and doesn\u2019t replace your care team.</p>
+  <p>Please work with your neurologist or physiotherapist on which exercises suit you.</p>
+  <p><b>Seek urgent medical care (call ${esc(emergency().num)})</b> for new, different or rapidly worsening symptoms, an injury, or if you\u2019re ever unsure.</p></div>
+  <div class="card"><h3 style="margin-top:0">Emergency number</h3>
+  <p>Your emergency number is <b>${esc(em.num)}</b>${em.alt ? ` (or ${esc(em.alt)})` : ''}.</p>
+  ${em.guessed ? `<p class="muted small">This was guessed from your phone\u2019s settings. If it is wrong, choose your country below and tap Save.</p>` : ''}
+  <label for="ecountry">Country</label>
+  <select id="ecountry" onchange="$('#ecustomwrap').style.display = this.value==='OTHER' ? '' : 'none'">
+    <option value="" ${em.code===''?'selected':''}>Not sure – 911 and 112</option>
+    ${Object.keys(EMERG).map(k => `<option value="${k}" ${em.code===k?'selected':''}>${esc(EMERG[k].name)}${EMERG[k].num?` – ${EMERG[k].num}`:''}</option>`).join('')}
+  </select>
+  <div id="ecustomwrap" style="${em.code==='OTHER'?'':'display:none'}"><label for="ecustom">Your emergency number</label><input id="ecustom" type="tel" inputmode="tel" value="${esc(es.custom||'')}" placeholder="e.g. 112"></div>
+  <button class="btn" style="margin-top:12px" onclick="saveEmergency()">Save</button></div>
+  <div class="card"><h3 style="margin-top:0">Your name (optional)</h3>
+  <p class="muted small">Used in the home greeting and SOS text message. Leave blank if you prefer.</p>
+  <input id="uname" value="${esc(userName())}" placeholder="e.g. Alex">
+  <button class="btn" style="margin-top:12px" onclick="LS.set('username',$('#uname').value.trim());toast('Saved ✓')">Save</button></div>
+  <div class="card"><h3 style="margin-top:0">Support person</h3>
+  <p class="muted small">Adds “Text” and “Call” buttons to the grounding screen. Stored only on this phone.</p>
+  <label for="cn">Name</label><input id="cn" value="${esc(c.name)}" placeholder="e.g. Mom">
+  <label for="cp">Phone number</label><input id="cp" type="tel" inputmode="tel" value="${esc(c.phone)}" placeholder="e.g. 312 555 0123">
+  <button class="btn" style="margin-top:12px" onclick="LS.set('contact',{name:$('#cn').value.trim(),phone:$('#cp').value.trim()});toast('Saved ✓')">Save</button></div>
+  <div class="card"><h3 style="margin-top:0">Your privacy</h3><p>Saved exercises, your symptom log, your support contact and your emergency number are kept only in this browser on this phone. Nothing is sent anywhere. Clearing browser data will erase them – export your log now and then.</p> <p><a href="privacy.html">Read the full privacy policy</a></p></div>
+  <div class="card"><h3 style="margin-top:0">Add to home screen</h3><p class="small">FND Companion is a free web app (not on the App Store or Google Play yet). You can save it to your phone like an app:<br><b>Android (Chrome):</b> tap ⋮ menu → <i>Install app</i> or <i>Add to Home screen</i>.<br><b>iPhone (Safari):</b> tap Share → <i>Add to Home Screen</i>.</p></div>
+  <div class="card"><h3 style="margin-top:0">Sources</h3><div class="src">${Object.values(SRC).map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join('<br>')}</div></div>`;
+}
+
+function route(){
+  stopTimers(); tLeft = 0; tRunning = false;
+  const p = location.hash.replace(/^#\/?/, '').split('/');
+  switch (p[0]){
+    case 'cat': category(p[1]); break;
+    case 'ex': exercise(p[1]); break;
+    case 'try': exercise(p[2], p[1]); break;
+    case 'suggest': p[1] ? suggestFrom(p[1]) : suggest(); break;
+    case 'sos': sos(); break;
+    case 'others': others(); break;
+    case 'new': newTo(); break;
+    case 'log': p[1]==='edit' ? editLog(p[2]) : logView(); break;
+    case 'saved': saved(); break;
+    case 'about': about(); break;
+    default: home();
+  }
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+route();
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
