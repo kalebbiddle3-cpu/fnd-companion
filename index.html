@@ -17,39 +17,39 @@
 :root{--bg:#f7f4ee;--card:#fff;--ink:#22302f;--muted:#5b6866;--brand:#2f6f6a;--brand2:#e7f1ef;--warm:#f2c48d;--warm2:#fbefe0;--line:#e3ddd2;--danger:#9b3b2f}
 @media (prefers-color-scheme:dark){:root{--bg:#141a19;--card:#1d2523;--ink:#eef2f0;--muted:#a9b6b3;--brand:#7cc2b9;--brand2:#22322f;--warm:#e9b47a;--warm2:#3a2f22;--line:#2e3a37;--danger:#f0a090}}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom));overflow-x:clip;width:100%}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 a{color:var(--brand)}
-header{padding:calc(14px + env(safe-area-inset-top)) 18px 8px;display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto;width:100%}
-header h1{font-size:20px;margin:0;font-weight:700;flex:1;min-width:0}
+header{padding:calc(14px + env(safe-area-inset-top)) 18px 8px;display:flex;align-items:center;gap:10px}
+header h1{font-size:20px;margin:0;font-weight:700;flex:1}
 .back{background:none;border:0;color:var(--brand);font-size:18px;min-height:48px;padding:0 6px;font-weight:600}
-main{padding:4px 16px 24px;max-width:640px;margin:0 auto;width:100%;min-width:0;overflow-wrap:anywhere}
+main{padding:4px 16px 24px;max-width:640px;margin:0 auto}
 h2{font-size:22px;margin:18px 0 8px}
 h3{font-size:18px;margin:16px 0 6px}
 p{margin:6px 0}
 .muted{color:var(--muted)}
 .small{font-size:15px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border-radius:16px;border:0;background:var(--brand);color:#fff;font-size:19px;font-weight:650;padding:12px 16px;cursor:pointer;text-decoration:none}
 @media (prefers-color-scheme:dark){.btn{color:#0f1817}}
 .btn.alt{background:var(--brand2);color:var(--ink)}
 .btn.warm{background:var(--warm);color:#2b1d0d}
 .btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
-.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.row{display:flex;gap:10px}.row>*{flex:1}
 .sos{background:var(--warm);color:#2b1d0d;border-radius:22px;padding:18px;display:block;width:100%;border:0;text-align:left;font:inherit;cursor:pointer;margin:8px 0}
 .sos b{font-size:22px;display:block}
-.tile{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;font:inherit;color:inherit;cursor:pointer;min-height:64px;min-width:0}
+.tile{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;font:inherit;color:inherit;cursor:pointer;min-height:64px}
 .tile.big{border:2px solid var(--brand);padding:20px 16px}
-.tile .ic{font-size:30px;width:44px;text-align:center;flex-shrink:0}
+.tile .ic{font-size:30px;width:44px;text-align:center}
 .tile .t{font-weight:700;font-size:19px}
 .tile .d{color:var(--muted);font-size:15px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid2 .tile{margin:0;flex-direction:column;align-items:flex-start;gap:4px}
 .grid2 .tile .ic{width:auto;font-size:26px}
 .grid2 .tile .t{font-size:16px}
-.ex{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:8px 0;font:inherit;color:inherit;min-height:60px;cursor:pointer;min-width:0}
-.ex .t{flex:1;font-weight:600;min-width:0}
-.pill{font-size:13px;background:var(--brand2);border-radius:99px;padding:3px 10px;color:var(--ink);white-space:nowrap;flex-shrink:0}
+.ex{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:8px 0;font:inherit;color:inherit;min-height:60px;cursor:pointer}
+.ex .t{flex:1;font-weight:600}
+.pill{font-size:13px;background:var(--brand2);border-radius:99px;padding:3px 10px;color:var(--ink);white-space:nowrap}
 ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:8px 0}
 ol.steps li{counter-increment:s;position:relative;padding:10px 0 10px 48px;border-bottom:1px solid var(--line);font-size:19px}
 ol.steps li:last-child{border-bottom:0}
@@ -61,7 +61,7 @@ ol.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:34
 .timer .clock{font-size:52px;font-variant-numeric:tabular-nums;font-weight:700;margin:6px 0}
 .breath{width:160px;height:160px;border-radius:50%;margin:10px auto;background:radial-gradient(circle,var(--brand2),var(--brand));transform:scale(.55);transition:transform 5s ease-in-out;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
 .breath.in{transform:scale(1)}
-.fav{background:none;border:2px solid var(--line);border-radius:14px;min-height:48px;min-width:48px;font-size:22px;cursor:pointer;color:var(--ink);flex-shrink:0}
+.fav{background:none;border:2px solid var(--line);border-radius:14px;min-height:48px;min-width:48px;font-size:22px;cursor:pointer;color:var(--ink)}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav.tabs button{flex:1;background:none;border:0;min-height:64px;font:inherit;font-size:14px;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
 nav.tabs button span{font-size:22px}
@@ -69,18 +69,18 @@ nav.tabs button.on{color:var(--brand);font-weight:700}
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .seg button{flex:1;min-width:48px;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 .seg button.on{border-color:var(--brand);background:var(--brand2)}
-input,select,textarea{width:100%;max-width:100%;font:inherit;font-size:18px;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:52px}
+input,select,textarea{width:100%;font:inherit;font-size:18px;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:52px}
 textarea{min-height:90px}
 label{display:block;font-weight:650;margin:14px 0 6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;font:inherit;font-size:15px;min-height:42px;cursor:pointer}
 .log-item{border-bottom:1px solid var(--line);padding:12px 0;display:flex;gap:10px;align-items:flex-start}
-.log-item .t{flex:1;min-width:0}
+.log-item .t{flex:1}
 .bars{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:10px}
-.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--muted);min-width:0}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--muted)}
 .bars .stack{width:100%;display:flex;flex-direction:column-reverse;border-radius:6px;overflow:hidden;min-height:2px;background:var(--line)}
 .bars .tr{background:var(--brand)}.bars .sz{background:var(--warm)}
-.legend{display:flex;gap:14px;font-size:14px;color:var(--muted);margin-top:6px;flex-wrap:wrap}
+.legend{display:flex;gap:14px;font-size:14px;color:var(--muted);margin-top:6px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:16px;z-index:9;max-width:90%;text-align:center}
 .sosmode{text-align:center}
@@ -116,6 +116,7 @@ const SRC = {
   hope: ['FND Hope – Patient booklet (grounding techniques)', 'https://www.fndhope.org/wp-content/uploads/2023/04/Final-Print-FND-Hope-Patient-Booklet.pdf'],
   act: ['FND Action – Functional seizures', 'https://www.fndaction.org.uk/functional-seizures/']
 };
+
 const CATS = [
   {id:'tremor', name:'Tremor & shaking', icon:'〰️', primary:true, blurb:'Ways to interrupt the tremor rhythm, relax muscles and find stillness.'},
   {id:'seizure', name:'Seizure warning signs', icon:'🛟', primary:true, blurb:'What to do when you feel an attack building – grounding, breathing, distraction.'},
@@ -124,7 +125,10 @@ const CATS = [
   {id:'fatigue', name:'Fatigue', icon:'🔋', blurb:'Pacing and avoiding boom-and-bust.'},
   {id:'fog', name:'Brain fog & memory', icon:'☁️', blurb:'Attention, sleep and gentle confidence-building.'}
 ];
+
+// mins = suggested timer length (0 = no timer)
 const EX = [
+  // ---------- TREMOR ----------
   {id:'conductor', cats:['tremor'], title:'Conduct the orchestra', mins:2, src:['trem','niel'],
    why:'Making a big, deliberate movement "on top" of the tremor can take over its rhythm.',
    steps:['Sit or stand somewhere comfortable.','With the shaking arm, start a big sweeping movement, like conducting an orchestra.','Gradually make the movements wider and slower.','Keep slowing down until you bring the arm to a gentle standstill.','Notice: did the tremor pause, even briefly? That is your brain re-learning control.'],
@@ -161,6 +165,8 @@ const EX = [
    why:'For sudden jerks, the consensus advice is to look for the feeling or body-focus just before a jerk, and redirect attention.',
    steps:['Notice what happens just before a jerk – an urge, tension, focusing on a body part?','When you notice it, shift attention outwards: name things you can see, start a task, talk to someone.','Gently release any tension in the area.'],
    tip:''},
+
+  // ---------- SEIZURE ----------
   {id:'g54321', cats:['seizure','fog'], title:'5-4-3-2-1 grounding', mins:2, src:['nhsg','hope'],
    why:'Grounding pulls your attention into the present using your senses, which can help when you feel spaced out or an attack building.',
    steps:['Take one slow breath.','Name 5 things you can SEE.','Name 4 things you can FEEL (feet on the floor, your clothes…).','Name 3 things you can HEAR.','Name 2 things you can SMELL.','Name 1 thing you can TASTE.'],
@@ -189,6 +195,8 @@ const EX = [
    why:'Most people get some warning before at least some attacks. Learning to spot it is a key step towards control.',
    steps:['Common warning signs: racing heart, chest tightness, short of breath, sweating, tingling, dizziness, hot or cold, feeling spaced out or unreal, feeling of losing control.','After an attack, jot down what you noticed beforehand (the tracker\u2019s "trigger" field works well).','Ask people close to you what they notice – they sometimes see a warning you don\u2019t remember.','Notice situations: resting doing nothing, crowds, upsetting memories, medical appointments.'],
    tip:'Spaced-out, unreal feelings (dissociation) are common and not dangerous, though they feel scary.'},
+
+  // ---------- GAIT ----------
   {id:'rhythm-walk', cats:['gait','weakness'], title:'Walk to a beat', mins:3, src:['gait','niel'],
    why:'Rhythm and music help walking become automatic instead of effortful.',
    steps:['Put on music with a steady beat – or hum a tune in your head.','Walk in time to the beat.','Or count: "1, 2, 1, 2…"','Notice whether walking feels easier.'],
@@ -213,6 +221,8 @@ const EX = [
    why:'Movements you learned and enjoyed before (dance, sport) can help your brain find natural movement again.',
    steps:['Think of a movement you enjoyed: dancing, a sport, swimming strokes…','Practise a little of it, on your own or with someone you trust.','Try to bring that natural feeling into your normal walk.'],
    tip:'You might feel a bit silly – that\u2019s OK!'},
+
+  // ---------- WEAKNESS ----------
   {id:'both-sides', cats:['weakness'], title:'Move both sides together', mins:3, src:['limb','niel'],
    why:'Automatic movements using both arms or both legs together tend to work better than straining with the weak limb alone.',
    steps:['Choose a two-sided movement: clapping, folding a towel, pedalling while seated, catching a ball with two hands.','Focus on the task, not the weak limb.','Repeat for a few minutes.'],
@@ -229,6 +239,8 @@ const EX = [
    why:'Holding a limb protectively (arm cradled, ankle turned in) can start to feel "natural" when it isn\u2019t. Gently practising normal positions retrains the brain.',
    steps:['Check how you\u2019re holding the affected arm or leg right now.','If the arm is cradled in your lap, rest it naturally on the chair arm or table.','If the ankle is turned in, place the foot flat.','Change sitting and standing positions regularly through the day.'],
    tip:'The normal position may feel odd at first. That feeling fades with practice.'},
+
+  // ---------- FATIGUE ----------
   {id:'petrol', cats:['fatigue','fog'], title:'Stop before you get too tired', mins:0, src:['phys','cog'],
    why:'Doing too much on good days and crashing afterwards ("boom and bust") keeps fatigue going.',
    steps:['On a good day, choose a modest task – a short walk, one small job.','Make it less than your best day, but more than your worst.','Stop before you feel wiped out.','Note how you feel the next day.'],
@@ -241,6 +253,8 @@ const EX = [
    why:'Keeping activity steady for a few weeks often makes it slowly feel easier.',
    steps:['Pick a level of activity you can manage on most days.','Do roughly the same each day for a few weeks.','When it feels a little easier, increase it slightly.','Expect ups and downs – look at the overall trend.'],
    tip:'A physio or OT can help design a graded plan with you.'},
+
+  // ---------- FOG ----------
   {id:'sleep', cats:['fog','fatigue'], title:'Sleep routine basics', mins:0, src:['sleep','cog'],
    why:'Poor sleep makes fatigue and concentration worse.',
    steps:['Go to bed and get up at about the same time every day.','Keep the bedroom quiet, dark and comfortable.','Cut down caffeine, especially in the evening.','Wind down: warm bath, quiet music, gentle stretching.','Write tomorrow\u2019s worries on a list before bed.','Can\u2019t sleep? Get up and do something relaxing, then try again.'],
@@ -255,6 +269,7 @@ const EX = [
    tip:''}
 ];
 
+// ---------- storage ----------
 const LS = {
   get(k, d){ try { const v = localStorage.getItem('fndc.'+k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
   set(k, v){ try { localStorage.setItem('fndc.'+k, JSON.stringify(v)); } catch(e){ toast('Could not save on this device'); } }
@@ -264,6 +279,7 @@ const logs = () => LS.get('log', []);
 const contact = () => LS.get('contact', {name:'', phone:''});
 const userName = () => LS.get('username', '');
 
+// ---------- emergency number by country ----------
 const EMERG = {
   US:{name:'United States', num:'911'},
   CA:{name:'Canada', num:'911'},
@@ -299,6 +315,7 @@ function guessCountry(){
   }
   return '';
 }
+// Returns {code, name, num, alt, note, guessed}
 function emergency(){
   const saved = LS.get('emergency', null);
   const code = saved ? saved.code : guessCountry();
@@ -324,6 +341,7 @@ function saveEmergency(){
   about(); toast('Saved ✓');
 }
 
+// ---------- local FND groups by country ----------
 const LOCAL = {
   US:[['FND Hope – patient-led charity','https://fndhope.org/'],['FND Society – group for FND doctors, therapists and researchers','https://www.fndsociety.org/']],
   CA:[['Healing Horizons for FND – free FND resources (Canada)','https://healinghorizonsfnd.ca/']],
@@ -360,6 +378,7 @@ document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => loca
 const TYPES = {tremor:{label:'Tremor episode', icon:'〰️'}, seizure:{label:'Seizure', icon:'🛟'}, warning:{label:'Warning only (no seizure)', icon:'🌤️'}};
 const fmtDate = ts => new Date(ts).toLocaleString([], {weekday:'short', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
 
+// ---------- views ----------
 function home(){
   header('FND Companion'); setTab('t-home');
   const h = new Date().getHours();
@@ -387,12 +406,14 @@ function category(id){
   header(c.name, true); setTab('t-home');
   const list = EX.filter(e => e.cats.includes(id));
   const f = favs();
-  app.innerHTML = `<p class="muted">${c.blurb}</p>${id==='seizure' ? `<button class="sos" onclick="location.hash='#/sos'"><b>🛟 I feel one coming</b>Start the guided grounding routine</button>
+  app.innerHTML = `<p class="muted">${c.blurb}</p>
+  ${id==='seizure' ? `<button class="sos" onclick="location.hash='#/sos'"><b>🛟 I feel one coming</b>Start the guided grounding routine</button>
      <button class="btn ghost" onclick="location.hash='#/others'">🤝 Show people nearby what to do</button>` : ''}
   <button class="btn alt" style="margin-top:10px" onclick="location.hash='#/suggest/${id}'">✨ Pick one for me</button>
   ${list.map(e => `<button class="ex" onclick="location.hash='#/ex/${e.id}'"><span class="t">${f.includes(e.id)?'⭐ ':''}${esc(e.title)}</span>${e.mins?`<span class="pill">${e.mins} min</span>`:''}</button>`).join('')}
   <p class="disc">These are ideas used by FND specialists. Some work better with a physio showing you first. Stop if anything feels unsafe.</p>`;
 }
+
 function exercise(id, fromSuggest){
   const e = exById(id); if (!e) return home();
   header(fromSuggest ? 'Try this' : e.title, true); setTab('t-home');
@@ -414,14 +435,24 @@ function exercise(id, fromSuggest){
   <div class="src" style="margin-top:14px"><b>Source${e.src.length>1?'s':''}:</b><br>${e.src.map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a>`).join('<br>')}</div>
   <p class="disc">General information, not medical advice. Check with your neurologist or physio that this suits you.</p>`;
 }
+
 function toggleFav(id){
   let f = favs(); const has = f.includes(id);
   f = has ? f.filter(x=>x!==id) : [...f, id]; LS.set('favs', f);
   const b = $('#favbtn'); if (b){ b.textContent = has ? '☆' : '⭐'; }
   toast(has ? 'Removed from saved' : 'Saved ⭐');
 }
+
 let tLeft = 0, tRunning = false;
-function drawClock(){ const m = Math.floor(tLeft/60), s = tLeft%60; const c = $('#clock'); if (c) c.textContent = `${m}:${String(s).padStart(2,'0')}`; } function toggleTimer(mins){ const b = $('#tbtn'); if (tRunning){ clearInterval(timerInt); tRunning = false; b.textContent = 'Resume'; return; } if (!tLeft) tLeft = mins*60; tRunning = true; b.textContent = 'Pause'; timerInt = setInterval(() => { tLeft--; drawClock(); if (tLeft <= 0){ clearInterval(timerInt); tRunning=false; b.textContent='Start'; toast('Time\u2019s up – well done 🌿'); if (navigator.vibrate) navigator.vibrate([200,100,200]); } }, 1000); } function resetTimer(mins){ clearInterval(timerInt); tRunning=false; tLeft = mins*60; drawClock(); const b=$('#tbtn'); if(b) b.textContent='Start'; tLeft = 0; const c=$('#clock'); if(c) c.textContent=`${mins}:00`; }
+function drawClock(){ const m = Math.floor(tLeft/60), s = tLeft%60; const c = $('#clock'); if (c) c.textContent = `${m}:${String(s).padStart(2,'0')}`; }
+function toggleTimer(mins){
+  const b = $('#tbtn');
+  if (tRunning){ clearInterval(timerInt); tRunning = false; b.textContent = 'Resume'; return; }
+  if (!tLeft) tLeft = mins*60;
+  tRunning = true; b.textContent = 'Pause';
+  timerInt = setInterval(() => { tLeft--; drawClock(); if (tLeft <= 0){ clearInterval(timerInt); tRunning=false; b.textContent='Start'; toast('Time\u2019s up – well done 🌿'); if (navigator.vibrate) navigator.vibrate([200,100,200]); } }, 1000);
+}
+function resetTimer(mins){ clearInterval(timerInt); tRunning=false; tLeft = mins*60; drawClock(); const b=$('#tbtn'); if(b) b.textContent='Start'; tLeft = 0; const c=$('#clock'); if(c) c.textContent=`${mins}:00`; }
 
 function toggleBreath(){
   const el = $('#breath'), b = $('#breathbtn');
@@ -447,6 +478,7 @@ function suggestFrom(cat){
   exercise(pick.id, cat); window.scrollTo(0,0);
 }
 
+// ---------- SOS grounding ----------
 const SOS = [
   {t:'You noticed a warning sign. That\u2019s a real skill.<br>Let\u2019s ground together.', s:'If you can, sit or lie down somewhere safe.'},
   {t:'This is a false alarm from your nervous system.<br>It feels awful, but it will pass.', s:'You are not in danger. You are not going mad.'},
@@ -467,8 +499,9 @@ function drawSos(){
   stopTimers();
   const st = SOS[sosStep], last = sosStep === SOS.length-1, c = contact();
   app.innerHTML = `<div class="sosmode">
-    <p class="muted small">Step ${sosStep+1} of${SOS.length}</p>
-    <div class="big"><div>${st.t}</div></div>${st.breath ? `<div class="breath" id="breath">…</div>` : ''}
+    <p class="muted small">Step ${sosStep+1} of ${SOS.length}</p>
+    <div class="big"><div>${st.t}</div></div>
+    ${st.breath ? `<div class="breath" id="breath">…</div>` : ''}
     <p class="muted">${st.s}</p>
     <div class="row" style="margin-top:14px">
       ${sosStep>0 ? `<button class="btn ghost" onclick="sosStep--;drawSos()">‹ Back</button>` : ''}
@@ -481,7 +514,8 @@ function drawSos(){
 }
 function smsLink(phone){
   const uname = userName();
-  const intro = uname ? `Hi, it's ${uname}.` : 'Hi.'; const body = encodeURIComponent(`${intro} I'm having FND warning signs and using my grounding steps. Could you check on me?`);
+  const intro = uname ? `Hi, it's ${uname}.` : 'Hi.';
+  const body = encodeURIComponent(`${intro} I'm having FND warning signs and using my grounding steps. Could you check on me?`);
   return `sms:${phone.replace(/[^\d+]/g,'')}?body=${body}`;
 }
 function sosDone(){
@@ -508,10 +542,11 @@ function others(){
   </ol>
   <h3>Call ${esc(emergency().num)} (emergency) if:</h3>
   <p>I\u2019m injured, I have trouble breathing, it\u2019s very different from my usual episodes, or you\u2019re unsure.</p>
-  ${emergencyButtons()}${contact().phone ? `<a class="btn alt" style="margin-top:10px" href="tel:${esc(contact().phone)}">📞 Call ${esc(contact().name||'my contact')}</a>` : ''}
+  ${emergencyButtons()}
+  ${contact().phone ? `<a class="btn alt" style="margin-top:10px" href="tel:${esc(contact().phone)}">📞 Call ${esc(contact().name||'my contact')}</a>` : ''}
   <a class="btn ghost" style="margin-top:10px" href="#/about">Wrong emergency number? Change country</a>
   </div>
-  <div class="src">Source: <a href="${SRC.seiz[1]}" target="_blank" rel="noopener">${esc(SRC.seiz[0])}</a>. When to call for emergency help is general safety advice – follow any personal plan from your neurologist.</div>`;
+  <div class="src">Source: <a href="${SRC.seiz[1]}" target="_blank" rel="noopener">${SRC.seiz[0]}</a>. When to call for emergency help is general safety advice – follow any personal plan from your neurologist.</div>`;
 }
 
 function newTo(){
@@ -528,12 +563,12 @@ function newTo(){
   <a class="ex" href="https://fndhope.org/" target="_blank" rel="noopener"><span class="t">FND Hope – patient-led charity</span></a>
   <a class="ex" href="https://www.fndaction.org.uk/" target="_blank" rel="noopener"><span class="t">FND Action – patient-led charity &amp; support groups</span></a>
   <a class="ex" href="https://healinghorizonsfnd.ca/" target="_blank" rel="noopener"><span class="t">Healing Horizons for FND – 61 free FND coping menus &amp; support</span></a>
-    <a class="ex" href="mailto:info@healinghorizonsfnd.ca"><span class="t">Contact Healing Horizons: info@healinghorizonsfnd.ca</span></a>
   <a class="ex" href="https://www.fndhope.org/wp-content/uploads/2023/04/Final-Print-FND-Hope-Patient-Booklet.pdf" target="_blank" rel="noopener"><span class="t">FND Hope patient booklet (PDF)</span></a>
   ${localGroups()}
   <p class="disc">Questions about your diagnosis or treatment are best taken to your neurologist – it can help to bring a list.</p>`;
 }
 
+// ---------- tracker ----------
 function quickLog(type){
   const l = logs(); const entry = {id: Date.now().toString(36), ts: Date.now(), type};
   l.unshift(entry); LS.set('log', l);
@@ -560,7 +595,7 @@ function logView(){
     <button class="btn ghost" style="margin-top:10px" onclick="$('#impfile').click()">📥 Restore JSON backup</button>
     <input id="impfile" type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></div>
   <h2>History</h2>
-  ${l.length ? l.map(e => `<div class="log-item"><span style="font-size:24px">${TYPES[e.type]?.icon\vert{}\vert{}'•'}</span><div class="t"><b>${TYPES[e.type]?.label\vert{}\vert{}e.type}</b><br><span class="muted small">${fmtDate(e.ts)}${e.sev?` · severity ${e.sev}/5`:''}${e.dur?` · ${esc(e.dur)}`:''}${e.trig?` · ${esc(e.trig)}`:''}</span>${e.note?`<br><span class="small">${esc(e.note)}</span>`:''}</div><button class="fav" aria-label="Edit" onclick="location.hash='#/log/edit/${e.id}'">✏️</button></div>`).join('') : '<p class="muted">Nothing logged yet.</p>'}`;
+  ${l.length ? l.map(e => `<div class="log-item"><span style="font-size:24px">${TYPES[e.type]?.icon||'•'}</span><div class="t"><b>${TYPES[e.type]?.label||e.type}</b><br><span class="muted small">${fmtDate(e.ts)}${e.sev?` · severity ${e.sev}/5`:''}${e.dur?` · ${esc(e.dur)}`:''}${e.trig?` · ${esc(e.trig)}`:''}</span>${e.note?`<br><span class="small">${esc(e.note)}</span>`:''}</div><button class="fav" aria-label="Edit" onclick="location.hash='#/log/edit/${e.id}'">✏️</button></div>`).join('') : '<p class="muted">Nothing logged yet.</p>'}`;
 }
 function weekStart(ts){ const d = new Date(ts); d.setHours(0,0,0,0); const day = (d.getDay()+6)%7; d.setDate(d.getDate()-day); return d.getTime(); }
 function weekly(l){
@@ -579,7 +614,7 @@ function editLog(id){
   const l = logs(), e = l.find(x => x.id === id); if (!e) return logView();
   header('Add details', true); setTab('t-log');
   app.innerHTML = `<div class="card">
-  <p><b>${TYPES[e.type].icon}${TYPES[e.type].label}</b><br><span class="muted">${fmtDate(e.ts)}</span></p>
+  <p><b>${TYPES[e.type].icon} ${TYPES[e.type].label}</b><br><span class="muted">${fmtDate(e.ts)}</span></p>
   <p class="tip">✓ Saved. Everything below is optional.</p>
   <label>Type</label><div class="seg" id="type">${Object.keys(TYPES).map(k=>`<button data-v="${k}" class="${e.type===k?'on':''}">${TYPES[k].icon}</button>`).join('')}</div>
   <label>How strong? (1 = mild, 5 = severe)</label><div class="seg" id="sev">${[1,2,3,4,5].map(n=>`<button data-v="${n}" class="${e.sev==n?'on':''}">${n}</button>`).join('')}</div>
@@ -593,7 +628,16 @@ function editLog(id){
   ['type','sev','dur'].forEach(g => document.querySelectorAll(`#${g} button`).forEach(b => b.onclick = () => { const was = b.classList.contains('on'); document.querySelectorAll(`#${g} button`).forEach(x=>x.classList.remove('on')); if(!was||g==='type') b.classList.add('on'); }));
 }
 function addTrig(t){ const i = $('#trig'); i.value = i.value ? (i.value.includes(t) ? i.value : i.value + ', ' + t) : t; }
-function segVal(g){ const b = document.querySelector(`#${g} button.on`); return b ? b.dataset.v : ''; } function saveLog(id){ const l = logs(), e = l.find(x => x.id === id); if (!e) return; e.type = segVal('type') \vert{}\vert{} e.type; e.sev = segVal('sev') ? +segVal('sev') : undefined; e.dur = segVal('dur') \vert{}\vert{} undefined; e.trig = $('#trig').value.trim() \vert{}\vert{} undefined; e.helped = $('#helped').value \vert{}\vert{} undefined; e.note = $('#note').value.trim() \vert{}\vert{} undefined; LS.set('log', l); toast('Saved ✓'); location.hash = '#/log'; } function delLog(id){ if (!confirm('Delete this entry?')) return; LS.set('log', logs().filter(x => x.id !== id)); toast('Deleted'); location.hash = '#/log'; } function csv(){ const q = v => `"${String(v ?? '').replace(/"/g,'""')}"`;
+function segVal(g){ const b = document.querySelector(`#${g} button.on`); return b ? b.dataset.v : ''; }
+function saveLog(id){
+  const l = logs(), e = l.find(x => x.id === id); if (!e) return;
+  e.type = segVal('type') || e.type; e.sev = segVal('sev') ? +segVal('sev') : undefined; e.dur = segVal('dur') || undefined;
+  e.trig = $('#trig').value.trim() || undefined; e.helped = $('#helped').value || undefined; e.note = $('#note').value.trim() || undefined;
+  LS.set('log', l); toast('Saved ✓'); location.hash = '#/log';
+}
+function delLog(id){ if (!confirm('Delete this entry?')) return; LS.set('log', logs().filter(x => x.id !== id)); toast('Deleted'); location.hash = '#/log'; }
+function csv(){
+  const q = v => `"${String(v ?? '').replace(/"/g,'""')}"`;
   const rows = [['Date','Time','Type','Severity (1-5)','Duration','Possible trigger','What helped','Note']];
   logs().slice().reverse().forEach(e => { const d = new Date(e.ts); rows.push([d.toLocaleDateString(), d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}), TYPES[e.type]?.label||e.type, e.sev||'', e.dur||'', e.trig||'', e.helped||'', e.note||'']); });
   return rows.map(r => r.map(q).join(',')).join('\n');
@@ -602,8 +646,8 @@ function summary(){
   const l = logs(); if (!l.length) return 'No entries logged yet.';
   const now = Date.now(), d30 = l.filter(e => now - e.ts < 30*864e5);
   const c = t => d30.filter(e => e.type === t).length;
-  let s = `FND Companion – symptom log\nLast 30 days: ${c('tremor')} tremor episodes, ${c('seizure')} seizures,${c('warning')} warnings without a seizure.\n\n`;
-  s += l.map(e => `${fmtDate(e.ts)} –${TYPES[e.type]?.label||e.type}${e.sev?`, severity ${e.sev}/5`:''}${e.dur ?`, ${e.dur}`:''}${e.trig?`, trigger: ${e.trig}`:''}${e.helped?`, helped: ${e.helped}`:''}${e.note?`, note: ${e.note}`:''}`).join('\n');
+  let s = `FND Companion – symptom log\nLast 30 days: ${c('tremor')} tremor episodes, ${c('seizure')} seizures, ${c('warning')} warnings without a seizure.\n\n`;
+  s += l.map(e => `${fmtDate(e.ts)} – ${TYPES[e.type]?.label||e.type}${e.sev?`, severity ${e.sev}/5`:''}${e.dur?`, ${e.dur}`:''}${e.trig?`, trigger: ${e.trig}`:''}${e.helped?`, helped: ${e.helped}`:''}${e.note?`, note: ${e.note}`:''}`).join('\n');
   return s;
 }
 async function shareText(){
@@ -684,6 +728,7 @@ function about(){
   <div class="card"><h3 style="margin-top:0">Sources</h3><div class="src">${Object.values(SRC).map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join('<br>')}</div></div>`;
 }
 
+// ---------- router ----------
 function route(){
   stopTimers(); tLeft = 0; tRunning = false;
   const p = location.hash.replace(/^#\/?/, '').split('/');
