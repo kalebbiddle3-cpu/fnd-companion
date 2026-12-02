@@ -116,7 +116,6 @@ const SRC = {
   hope: ['FND Hope – Patient booklet (grounding techniques)', 'https://www.fndhope.org/wp-content/uploads/2023/04/Final-Print-FND-Hope-Patient-Booklet.pdf'],
   act: ['FND Action – Functional seizures', 'https://www.fndaction.org.uk/functional-seizures/']
 };
-
 const CATS = [
   {id:'tremor', name:'Tremor & shaking', icon:'〰️', primary:true, blurb:'Ways to interrupt the tremor rhythm, relax muscles and find stillness.'},
   {id:'seizure', name:'Seizure warning signs', icon:'🛟', primary:true, blurb:'What to do when you feel an attack building – grounding, breathing, distraction.'},
@@ -125,7 +124,6 @@ const CATS = [
   {id:'fatigue', name:'Fatigue', icon:'🔋', blurb:'Pacing and avoiding boom-and-bust.'},
   {id:'fog', name:'Brain fog & memory', icon:'☁️', blurb:'Attention, sleep and gentle confidence-building.'}
 ];
-
 const EX = [
   {id:'conductor', cats:['tremor'], title:'Conduct the orchestra', mins:2, src:['trem','niel'],
    why:'Making a big, deliberate movement "on top" of the tremor can take over its rhythm.',
@@ -395,7 +393,6 @@ function category(id){
   ${list.map(e => `<button class="ex" onclick="location.hash='#/ex/${e.id}'"><span class="t">${f.includes(e.id)?'⭐ ':''}${esc(e.title)}</span>${e.mins?`<span class="pill">${e.mins} min</span>`:''}</button>`).join('')}
   <p class="disc">These are ideas used by FND specialists. Some work better with a physio showing you first. Stop if anything feels unsafe.</p>`;
 }
-
 function exercise(id, fromSuggest){
   const e = exById(id); if (!e) return home();
   header(fromSuggest ? 'Try this' : e.title, true); setTab('t-home');
@@ -417,14 +414,12 @@ function exercise(id, fromSuggest){
   <div class="src" style="margin-top:14px"><b>Source${e.src.length>1?'s':''}:</b><br>${e.src.map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a>`).join('<br>')}</div>
   <p class="disc">General information, not medical advice. Check with your neurologist or physio that this suits you.</p>`;
 }
-
 function toggleFav(id){
   let f = favs(); const has = f.includes(id);
   f = has ? f.filter(x=>x!==id) : [...f, id]; LS.set('favs', f);
   const b = $('#favbtn'); if (b){ b.textContent = has ? '☆' : '⭐'; }
   toast(has ? 'Removed from saved' : 'Saved ⭐');
 }
-
 let tLeft = 0, tRunning = false;
 function drawClock(){ const m = Math.floor(tLeft/60), s = tLeft%60; const c = $('#clock'); if (c) c.textContent = `${m}:${String(s).padStart(2,'0')}`; } function toggleTimer(mins){ const b = $('#tbtn'); if (tRunning){ clearInterval(timerInt); tRunning = false; b.textContent = 'Resume'; return; } if (!tLeft) tLeft = mins*60; tRunning = true; b.textContent = 'Pause'; timerInt = setInterval(() => { tLeft--; drawClock(); if (tLeft <= 0){ clearInterval(timerInt); tRunning=false; b.textContent='Start'; toast('Time\u2019s up – well done 🌿'); if (navigator.vibrate) navigator.vibrate([200,100,200]); } }, 1000); } function resetTimer(mins){ clearInterval(timerInt); tRunning=false; tLeft = mins*60; drawClock(); const b=$('#tbtn'); if(b) b.textContent='Start'; tLeft = 0; const c=$('#clock'); if(c) c.textContent=`${mins}:00`; }
 
