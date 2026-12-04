@@ -15,30 +15,30 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root{--bg:#f7f4ee;--card:#fff;--ink:#22302f;--muted:#5b6866;--brand:#2f6f6a;--brand2:#e7f1ef;--warm:#f2c48d;--warm2:#fbefe0;--line:#e3ddd2;--danger:#9b3b2f}
-@media (prefers-color-scheme:dark){:root{--bg:#141a19;--card:#1d2523;--ink:#eef2f0;--muted:#a9b6b3;--brand:#7cc2b9;--brand2:#22322f;--warm:#e9b47a;--warm2:#3a2f22;--line:#2e3a37;--danger:#f0a090}}
+@media (prefers-color-scheme:dark){:root{--bg:#141a19;--card:#1d2523;--ink:#eef2f0;--muted:#c4d0cd;--brand:#7cc2b9;--brand2:#22322f;--warm:#e9b47a;--warm2:#3a2f22;--line:#42524e;--danger:#f0a090}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 a{color:var(--brand)}
 header{padding:calc(14px + env(safe-area-inset-top)) 18px 8px;display:flex;align-items:center;gap:10px}
 header h1{font-size:20px;margin:0;font-weight:700;flex:1}
-.back{background:none;border:0;color:var(--brand);font-size:18px;min-height:48px;padding:0 6px;font-weight:600}
+.back{background:none;border:0;color:var(--brand);font-size:18px;min-height:48px;padding:0 6px;font-weight:600;cursor:pointer}
 main{padding:4px 16px 24px;max-width:640px;margin:0 auto}
 h2{font-size:22px;margin:18px 0 8px}
 h3{font-size:18px;margin:16px 0 6px}
 p{margin:6px 0}
 .muted{color:var(--muted)}
 .small{font-size:15px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border-radius:16px;border:0;background:var(--brand);color:#fff;font-size:19px;font-weight:650;padding:12px 16px;cursor:pointer;text-decoration:none}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border-radius:16px;border:1.5px solid transparent;background:var(--brand);color:#fff;font-size:19px;font-weight:650;padding:12px 16px;cursor:pointer;text-decoration:none}
 @media (prefers-color-scheme:dark){.btn{color:#0f1817}}
-.btn.alt{background:var(--brand2);color:var(--ink)}
+.btn.alt{background:var(--brand2);color:var(--ink);border-color:var(--line)}
 .btn.warm{background:var(--warm);color:#2b1d0d}
 .btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
 .row{display:flex;gap:10px}.row>*{flex:1}
 .sos{background:var(--warm);color:#2b1d0d;border-radius:22px;padding:18px;display:block;width:100%;border:0;text-align:left;font:inherit;cursor:pointer;margin:8px 0}
 .sos b{font-size:22px;display:block}
-.tile{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;font:inherit;color:inherit;cursor:pointer;min-height:64px}
+.tile{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;font:inherit;color:inherit;cursor:pointer;min-height:64px}
 .tile.big{border:2px solid var(--brand);padding:20px 16px}
 .tile .ic{font-size:30px;width:44px;text-align:center}
 .tile .t{font-weight:700;font-size:19px}
@@ -47,7 +47,7 @@ p{margin:6px 0}
 .grid2 .tile{margin:0;flex-direction:column;align-items:flex-start;gap:4px}
 .grid2 .tile .ic{width:auto;font-size:26px}
 .grid2 .tile .t{font-size:16px}
-.ex{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:8px 0;font:inherit;color:inherit;min-height:60px;cursor:pointer}
+.ex{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin:8px 0;font:inherit;color:inherit;min-height:60px;cursor:pointer;text-decoration:none}
 .ex .t{flex:1;font-weight:600}
 .pill{font-size:13px;background:var(--brand2);border-radius:99px;padding:3px 10px;color:var(--ink);white-space:nowrap}
 ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:8px 0}
@@ -73,7 +73,7 @@ input,select,textarea{width:100%;font:inherit;font-size:18px;padding:12px;border
 textarea{min-height:90px}
 label{display:block;font-weight:650;margin:14px 0 6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;font:inherit;font-size:15px;min-height:42px;cursor:pointer}
+.chips button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;font:inherit;font-size:15px;min-height:42px;cursor:pointer}
 .log-item{border-bottom:1px solid var(--line);padding:12px 0;display:flex;gap:10px;align-items:flex-start}
 .log-item .t{flex:1}
 .bars{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:10px}
@@ -88,7 +88,13 @@ label{display:block;font-weight:650;margin:14px 0 6px}
 .private{display:flex;gap:8px;align-items:center;background:var(--brand2);border-radius:12px;padding:10px 12px;font-size:15px}
 .disc{font-size:15px;color:var(--muted)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.breath{transition:none}}
+/* Practice Mode styles */
+.p-stage{background:var(--brand2);border:2px solid var(--brand);border-radius:16px;padding:20px 16px;margin:14px 0;min-height:165px;display:flex;flex-direction:column;justify-content:center}
+.p-prompt{font-size:23px;font-weight:750;margin:0 0 8px;color:var(--ink)}
+.p-detail{font-size:18px;margin:0;color:var(--ink)}
+.p-bar{width:100%;height:10px;background:var(--bg);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:10px 0}
+.p-fill{height:100%;background:var(--brand);transition:width .25s ease}
+@media (prefers-reduced-motion:reduce){.breath,.p-fill{transition:none}}
 </style>
 </head>
 <body>
@@ -194,7 +200,7 @@ const EX = [
   {id:'warning-map', cats:['seizure'], title:'Learn your warning signs', mins:0, src:['seiz','diss'],
    why:'Most people get some warning before at least some attacks. Learning to spot it is a key step towards control.',
    steps:['Common warning signs: racing heart, chest tightness, short of breath, sweating, tingling, dizziness, hot or cold, feeling spaced out or unreal, feeling of losing control.','After an attack, jot down what you noticed beforehand (the tracker\u2019s "trigger" field works well).','Ask people close to you what they notice – they sometimes see a warning you don\u2019t remember.','Notice situations: resting doing nothing, crowds, upsetting memories, medical appointments.'],
-   tip:'Spaced-out, unreal feelings (dissociation) are common and not dangerous, though they feel scary.'},
+   tip:'Spaced-out, unreal feelings (dissociative) are common and not dangerous, though they feel scary.'},
 
   // ---------- GAIT ----------
   {id:'rhythm-walk', cats:['gait','weakness'], title:'Walk to a beat', mins:3, src:['gait','niel'],
@@ -269,6 +275,41 @@ const EX = [
    tip:''}
 ];
 
+// ---------- Grounding Practice Mode data ----------
+const PRACTICE_SETS = {
+  g54321: {
+    exId: 'g54321',
+    name: '5-4-3-2-1 Senses',
+    steps: [
+      {p:'Name 5 things you can see', d:'Look around slowly. Name five specific objects, shapes, or colors near you.'},
+      {p:'Name 4 things you can feel', d:'Notice your back against the chair, your feet on the floor, or the texture of your clothes.'},
+      {p:'Name 3 things you can hear', d:'Listen for three steady sounds nearby, such as a fan, distant traffic, or your own breathing.'},
+      {p:'Name 2 things you can smell', d:'Take a gentle breath through your nose and notice two scents in the air or on your sleeve.'},
+      {p:'Name 1 thing you can taste', d:'Notice one taste in your mouth, or take a small sip of cool water if it is within reach.'}
+    ]
+  },
+  feet: {
+    exId: 'g54321',
+    name: 'Feet & Chair Anchor',
+    steps: [
+      {p:'Sit down and let the chair hold you', d:'You do not have to hold yourself up. Let your shoulders drop and rest your weight back.'},
+      {p:'Press both feet flat onto the floor', d:'Feel your heels and toes making solid contact with the ground beneath you.'},
+      {p:'Rest your hands heavy on your thighs', d:'Notice the warmth and weight of your palms resting on your legs.'},
+      {p:'Name where you are right now', d:'Say quietly or in your head: I am safe, I am sitting down, and this feeling will pass.'}
+    ]
+  },
+  calm_breath: {
+    exId: 'calm-breath',
+    name: '4-6 Slow Exhale',
+    steps: [
+      {p:'Breathe in gently for 4 seconds', d:'Inhale through your nose: one, two, three, four.'},
+      {p:'Breathe out slowly for 6 seconds', d:'Let the air leave slowly through your lips: one, two, three, four, five, six.'},
+      {p:'Pause and drop your jaw', d:'Unclench your teeth and let your tongue rest softly at the bottom of your mouth.'},
+      {p:'Repeat one more slow cycle', d:'In for four seconds, out for six seconds. Focus only on the sound of your exhale.'}
+    ]
+  }
+};
+
 // ---------- storage ----------
 const LS = {
   get(k, d){ try { const v = localStorage.getItem('fndc.'+k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
@@ -315,7 +356,6 @@ function guessCountry(){
   }
   return '';
 }
-// Returns {code, name, num, alt, note, guessed}
 function emergency(){
   const saved = LS.get('emergency', null);
   const code = saved ? saved.code : guessCountry();
@@ -366,10 +406,14 @@ const catById = id => CATS.find(c => c.id === id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = s => document.querySelector(s);
 const app = $('#app');
-let timerInt = null, breathInt = null, sosStep = 0;
+let timerInt = null, breathInt = null, sosStep = 0, paceTimer = null;
 
 function toast(msg){ const t = document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(), 2400); }
-function stopTimers(){ clearInterval(timerInt); clearInterval(breathInt); timerInt = breathInt = null; }
+function stopTimers(){
+  clearInterval(timerInt); clearInterval(breathInt); clearTimeout(paceTimer);
+  timerInt = breathInt = paceTimer = null;
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
 function header(title, back){ $('#hdr').innerHTML = (back ? `<button class="back" onclick="goBack()">‹ Back</button>` : '') + `<h1>${esc(title)}</h1>`; }
 function goBack(){ if (history.length > 1) history.back(); else location.hash = '#/'; }
 function setTab(id){ document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.id === id)); }
@@ -387,6 +431,7 @@ function home(){
   app.innerHTML = `
   <p class="muted">${greet}${uname ? ', ' + esc(uname) : ''}. Go gently – small steps count.</p>
   <button class="sos" onclick="location.hash='#/sos'"><b>🛟 I feel one coming</b>Step-by-step grounding, one thing at a time</button>
+  <button class="tile" onclick="location.hash='#/practice'"><span class="ic">🧘</span><span><span class="t">Grounding practice mode</span><br><span class="d">Calm rehearsal with optional audio read-aloud</span></span></button>
   <div class="row" style="margin:10px 0">
     <button class="btn alt" onclick="quickLog('tremor')">〰️ Log tremor</button>
     <button class="btn alt" onclick="quickLog('seizure')">🛟 Log seizure</button>
@@ -401,6 +446,92 @@ function home(){
   <p class="disc">General information, not medical advice. Work with your neurologist or physio. For new or worsening symptoms, seek urgent care. <a href="#/about">More</a></p>`;
 }
 
+// ---------- Grounding Practice Mode ----------
+let pKey = 'g54321', pIdx = 0, pAudio = true, pAuto = false;
+
+function practice(startKey){
+  if (startKey && PRACTICE_SETS[startKey]) pKey = startKey;
+  pIdx = 0; pAuto = false;
+  header('Grounding practice', true); setTab('t-home');
+  drawPractice(false);
+}
+
+function speakPracticeStep(force){
+  if (!('speechSynthesis' in window)){
+    const st = $('#p-status'); if (st) st.textContent = 'Audio read-aloud is not supported in this browser.';
+    return;
+  }
+  window.speechSynthesis.cancel();
+  clearTimeout(paceTimer);
+  if (!pAudio && !force) return;
+
+  const set = PRACTICE_SETS[pKey];
+  const step = set.steps[pIdx];
+  const u = new SpeechSynthesisUtterance(`${step.p}. ${step.d}`);
+  u.rate = 0.92;
+  u.onend = () => {
+    if (pAuto){
+      paceTimer = setTimeout(() => {
+        if (pIdx < set.steps.length - 1){
+          pIdx++;
+          drawPractice(true);
+        } else {
+          pAuto = false;
+          drawPractice(false);
+          toast('Practice round complete 🌿');
+        }
+      }, 4000);
+    }
+  };
+  window.speechSynthesis.speak(u);
+}
+
+function drawPractice(shouldSpeak){
+  const set = PRACTICE_SETS[pKey];
+  const total = set.steps.length;
+  const step = set.steps[pIdx];
+  const isSaved = favs().includes(set.exId);
+  const pct = Math.round(((pIdx + 1) / total) * 100);
+
+  app.innerHTML = `
+  <p class="muted">Rehearse while feeling steady so your body remembers the rhythm if reading becomes hard during an episode.</p>
+  <div class="seg" style="margin:10px 0">
+    ${Object.keys(PRACTICE_SETS).map(k => `<button class="${pKey===k?'on':''}" style="font-size:15px" onclick="pKey='${k}';pIdx=0;pAuto=false;stopTimers();drawPractice(true)">${esc(PRACTICE_SETS[k].name)}</button>`).join('')}
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <span class="pill">Step ${pIdx + 1} of ${total}</span>
+      <button class="btn alt" style="width:auto;min-height:44px;font-size:15px;padding:8px 14px" onclick="toggleFav('${set.exId}');drawPractice(false)">
+        ${isSaved ? '⭐ Saved to "Saved" page' : '☆ Save to "Saved" page'}
+      </button>
+    </div>
+    <div class="p-bar"><div class="p-fill" style="width:${pct}%"></div></div>
+    <div class="p-stage">
+      <div class="p-prompt">${esc(step.p)}</div>
+      <p class="p-detail">${esc(step.d)}</p>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <button class="btn alt" style="font-size:16px" onclick="pAudio=!pAudio;if(!pAudio){pAuto=false;stopTimers();}drawPractice(pAudio)">
+        ${pAudio ? '🔊 Audio: ON' : '🔇 Audio: OFF'}
+      </button>
+      <button class="btn ${pAuto?'warm':'alt'}" style="font-size:16px" onclick="pAuto=!pAuto;if(pAuto){pAudio=true;drawPractice(true);}else{stopTimers();drawPractice(false);}">
+        ${pAuto ? '⏸️ Auto-Pace: ON' : '⏱️ Auto-Pace: OFF'}
+      </button>
+    </div>
+    <button class="btn ghost" style="margin-bottom:10px;font-size:16px" onclick="speakPracticeStep(true)">🗣️ Read step aloud now</button>
+    <p class="muted small" id="p-status" style="text-align:center;margin-bottom:12px">
+      ${pAuto ? 'Eyes-closed mode active: advancing automatically after each spoken step.' : (pAudio ? 'Audio speaks each step automatically.' : 'Audio muted.')}
+    </p>
+    <div class="row">
+      <button class="btn ghost" ${pIdx===0?'disabled style="opacity:.45"':''} onclick="if(pIdx>0){stopTimers();pIdx--;drawPractice(true)}">‹ Previous</button>
+      <button class="btn" onclick="stopTimers();pIdx=(pIdx<${total-1}?pIdx+1:0);drawPractice(true)">${pIdx===total-1?'Restart ↻':'Next ›'}</button>
+    </div>
+  </div>
+  <div class="src"><b>Sources:</b><br><a href="${SRC.hope[1]}" target="_blank" rel="noopener">${esc(SRC.hope[0])}</a><br><a href="${SRC.nhsg[1]}" target="_blank" rel="noopener">${esc(SRC.nhsg[0])}</a></div>`;
+
+  if (shouldSpeak) speakPracticeStep(false);
+}
+
 function category(id){
   const c = catById(id); if (!c) return home();
   header(c.name, true); setTab('t-home');
@@ -408,6 +539,7 @@ function category(id){
   const f = favs();
   app.innerHTML = `<p class="muted">${c.blurb}</p>
   ${id==='seizure' ? `<button class="sos" onclick="location.hash='#/sos'"><b>🛟 I feel one coming</b>Start the guided grounding routine</button>
+     <button class="tile" onclick="location.hash='#/practice'"><span class="ic">🧘</span><span><span class="t">Practice grounding ahead of time</span><br><span class="d">Rehearse with audio read-aloud when calm</span></span></button>
      <button class="btn ghost" onclick="location.hash='#/others'">🤝 Show people nearby what to do</button>` : ''}
   <button class="btn alt" style="margin-top:10px" onclick="location.hash='#/suggest/${id}'">✨ Pick one for me</button>
   ${list.map(e => `<button class="ex" onclick="location.hash='#/ex/${e.id}'"><span class="t">${f.includes(e.id)?'⭐ ':''}${esc(e.title)}</span>${e.mins?`<span class="pill">${e.mins} min</span>`:''}</button>`).join('')}
@@ -737,6 +869,7 @@ function route(){
     case 'ex': exercise(p[1]); break;
     case 'try': exercise(p[2], p[1]); break;
     case 'suggest': p[1] ? suggestFrom(p[1]) : suggest(); break;
+    case 'practice': practice(p[1]); break;
     case 'sos': sos(); break;
     case 'others': others(); break;
     case 'new': newTo(); break;
@@ -753,414 +886,3 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.ser
 </script>
 </body>
 </html>
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FND Companion — Grounding Practice Mode</title>
-  <style>
-    :root {
-      /* High-Contrast Dark Mode (Default) */
-      --bg-page: #0b0e14;
-      --bg-card: #151b26;
-      --bg-card-elevated: #1e2636;
-      --text-primary: #ffffff;
-      --text-secondary: #e2e8f0; /* Bright off-white so prompts never fade */
-      --text-muted: #cbd5e1;
-      --accent: #38bdf8;
-      --accent-text: #04131c;
-      --border-strong: #64748b;
-      --border-focus: #38bdf8;
-      --btn-bg: #1e293b;
-      --btn-hover: #293548;
-      --btn-shadow: 0 4px 0 #020617, 0 0 0 2px var(--border-strong);
-      --btn-primary-shadow: 0 4px 0 #0369a1, 0 0 0 2px #7dd3fc;
-      --saved-bg: #14532d;
-      --saved-border: #4ade80;
-      --saved-text: #ffffff;
-    }
-
-    [data-theme="light"] {
-      --bg-page: #f8fafc;
-      --bg-card: #ffffff;
-      --bg-card-elevated: #f1f5f9;
-      --text-primary: #0f172a;
-      --text-secondary: #1e293b;
-      --text-muted: #334155;
-      --accent: #0284c7;
-      --accent-text: #ffffff;
-      --border-strong: #475569;
-      --border-focus: #0284c7;
-      --btn-bg: #ffffff;
-      --btn-hover: #e2e8f0;
-      --btn-shadow: 0 4px 0 #94a3b8, 0 0 0 2px var(--border-strong);
-      --btn-primary-shadow: 0 4px 0 #075985, 0 0 0 2px #0284c7;
-      --saved-bg: #dcfce7;
-      --saved-border: #15803d;
-      --saved-text: #052e16;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 1rem;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      line-height: 1.55;
-      display: flex;
-      justify-content: center;
-    }
-
-    .app-shell {
-      width: 100%;
-      max-width: 640px;
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    /* Header & Top Controls */
-    .practice-header {
-      background: var(--bg-card);
-      border: 2px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 1.15rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--bg-card-elevated);
-      color: var(--accent);
-      border: 2px solid var(--accent);
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      letter-spacing: 0.02em;
-    }
-
-    h1 {
-      margin: 0.35rem 0 0.25rem;
-      font-size: 1.5rem;
-    }
-
-    .subtitle {
-      margin: 0;
-      color: var(--text-secondary);
-      font-size: 1rem;
-    }
-
-    /* High-Contrast Tactile Buttons */
-    button {
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      background-color: var(--btn-bg);
-      border: none;
-      border-radius: 10px;
-      padding: 0.75rem 1.1rem;
-      cursor: pointer;
-      box-shadow: var(--btn-shadow);
-      transition: transform 0.08s ease, background-color 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-    }
-
-    button:hover {
-      background-color: var(--btn-hover);
-    }
-
-    button:active {
-      transform: translateY(2px);
-    }
-
-    button:focus-visible {
-      outline: 3px solid var(--border-focus);
-      outline-offset: 3px;
-    }
-
-    button.btn-primary {
-      background-color: var(--accent);
-      color: var(--accent-text);
-      box-shadow: var(--btn-primary-shadow);
-    }
-
-    button.btn-primary:hover {
-      filter: brightness(1.08);
-    }
-
-    button[aria-pressed="true"].toggle-chip {
-      background-color: var(--accent);
-      color: var(--accent-text);
-      box-shadow: var(--btn-primary-shadow);
-    }
-
-    button.btn-saved {
-      background-color: var(--saved-bg);
-      color: var(--saved-text);
-      box-shadow: 0 4px 0 #052e16, 0 0 0 2px var(--saved-border);
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    /* Exercise Selector Pills */
-    .exercise-tabs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 0.75rem;
-    }
-
-    /* Active Practice Card */
-    .practice-card {
-      background: var(--bg-card);
-      border: 2px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 1.4rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-    }
-
-    .card-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      border-bottom: 2px solid var(--bg-card-elevated);
-      padding-bottom: 0.9rem;
-    }
-
-    .step-counter {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .step-stage {
-      background: var(--bg-card-elevated);
-      border: 2px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 1.35rem;
-      min-height: 185px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 0.65rem;
-    }
-
-    .step-prompt {
-      margin: 0;
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .step-detail {
-      margin: 0;
-      font-size: 1.15rem;
-      color: var(--text-secondary); /* High contrast secondary line */
-    }
-
-    .progress-bar {
-      width: 100%;
-      height: 10px;
-      background: var(--bg-card-elevated);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid var(--border-strong);
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--accent);
-      width: 20%;
-      transition: width 0.25s ease;
-    }
-
-    .nav-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.85rem;
-    }
-
-    .audio-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--bg-card-elevated);
-      padding: 0.85rem 1rem;
-      border-radius: 12px;
-      border: 2px solid var(--border-strong);
-    }
-
-    .status-note {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin: 0;
-    }
-  </style>
-</head>
-<body>
-  <main class="app-shell">
-    <header class="practice-header">
-      <div class="header-top">
-        <span class="badge">Calm Rehearsal • Low Pressure</span>
-        <button id="themeToggle" type="button" aria-label="Switch color theme">
-          Light Mode
-        </button>
-      </div>
-      <div>
-        <h1>Grounding Practice Mode</h1>
-        <p class="subtitle">
-          Practice these steps while feeling steady so your body remembers the rhythm if reading becomes hard during an episode.
-        </p>
-      </div>
-      <div class="toolbar">
-        <button id="audioToggle" class="toggle-chip" type="button" aria-pressed="true">
-          Audio Read-Aloud: ON
-        </button>
-        <button id="autoPaceToggle" class="toggle-chip" type="button" aria-pressed="false">
-          Hands-Free Auto-Pace: OFF
-        </button>
-      </div>
-    </header>
-
-    <!-- Exercise Selection -->
-    <nav class="exercise-tabs" aria-label="Choose a grounding exercise">
-      <button type="button" class="exercise-tab toggle-chip" data-exercise="54321" aria-pressed="true">
-        5-4-3-2-1 Senses
-      </button>
-      <button type="button" class="exercise-tab toggle-chip" data-exercise="feet" aria-pressed="false">
-        Feet &amp; Chair Anchor
-      </button>
-      <button type="button" class="exercise-tab toggle-chip" data-exercise="breathing" aria-pressed="false">
-        4-6 Slow Exhale
-      </button>
-    </nav>
-
-    <!-- Active Guided Card -->
-    <section class="practice-card" aria-live="polite">
-      <div class="card-meta">
-        <span id="stepCounter" class="step-counter">Step 1 of 5</span>
-        <button id="saveExerciseBtn" type="button">
-          Save to "Saved" Page
-        </button>
-      </div>
-
-      <div class="progress-bar" aria-hidden="true">
-        <div id="progressFill" class="progress-fill"></div>
-      </div>
-
-      <div class="step-stage">
-        <h2 id="stepPrompt" class="step-prompt">Name 5 things you can see</h2>
-        <p id="stepDetail" class="step-detail">
-          Look around the room slowly. Notice five specific objects, shapes, or colors near you.
-        </p>
-      </div>
-
-      <div class="audio-controls">
-        <button id="speakNowBtn" type="button">Read Step Aloud</button>
-        <span id="paceStatus" class="status-note">Audio speaks each step automatically.</span>
-      </div>
-
-      <div class="nav-controls">
-        <button id="prevBtn" type="button">Previous Step</button>
-        <button id="nextBtn" class="btn-primary" type="button">Next Step</button>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    const EXERCISES = {
-      "54321": {
-        id: "grounding-54321",
-        title: "5-4-3-2-1 Senses",
-        steps: [
-          {
-            prompt: "Name 5 things you can see",
-            detail: "Look around slowly. Name five specific objects, corners, or colors in front of you."
-          },
-          {
-            prompt: "Name 4 things you can feel",
-            detail: "Notice your back against the chair, your feet on the floor, or the texture of your clothes."
-          },
-          {
-            prompt: "Name 3 things you can hear",
-            detail: "Listen for three steady sounds nearby, such as a fan, distant traffic, or your own breathing."
-          },
-          {
-            prompt: "Name 2 things you can smell",
-            detail: "Take a gentle breath through your nose and notice two scents in the air or on your sleeve."
-          },
-          {
-            prompt: "Name 1 thing you can taste",
-            detail: "Notice one taste in your mouth, or take a small sip of cool water if it is within reach."
-          }
-        ]
-      },
-      "feet": {
-        id: "grounding-feet-anchor",
-        title: "Feet & Chair Anchor",
-        steps: [
-          {
-            prompt: "Sit down and let the chair hold you",
-            detail: "You do not have to hold yourself up. Let your shoulders drop and rest your weight back."
-          },
-          {
-            prompt: "Press both feet flat onto the floor",
-            detail: "Feel your heels and toes making solid contact with the ground beneath you."
-          },
-          {
-            prompt: "Rest your hands heavy on your thighs",
-            detail: "Notice the warmth and weight of your palms resting on your legs."
-          },
-          {
-            prompt: "Name where you are right now",
-            detail: "Say quietly or in your head: I am safe, I am sitting down, and this feeling will pass."
-          }
-        ]
-      },
-      "breathing": {
-        id: "grounding-4-6-breath",
-        title: "4-6 Slow Exhale",
-        steps: [
-          {
-            prompt: "Breathe in gently for 4 seconds",
-            detail: "Inhale through your nose: one, two, three, four."
-          },
-          {
-            prompt: "Breathe out slowly for 6 seconds",
-            detail: "Let the air leave slowly through your lips: one, two, three, four, five, six."
-          },
-          {
-            prompt: "Pause and drop your jaw",
-            detail: "Unclench your teeth and let your tongue rest softly at the bottom of your mouth."
-          },
-          {
-            prompt
