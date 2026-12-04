@@ -753,3 +753,414 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.ser
 </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FND Companion — Grounding Practice Mode</title>
+  <style>
+    :root {
+      /* High-Contrast Dark Mode (Default) */
+      --bg-page: #0b0e14;
+      --bg-card: #151b26;
+      --bg-card-elevated: #1e2636;
+      --text-primary: #ffffff;
+      --text-secondary: #e2e8f0; /* Bright off-white so prompts never fade */
+      --text-muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-text: #04131c;
+      --border-strong: #64748b;
+      --border-focus: #38bdf8;
+      --btn-bg: #1e293b;
+      --btn-hover: #293548;
+      --btn-shadow: 0 4px 0 #020617, 0 0 0 2px var(--border-strong);
+      --btn-primary-shadow: 0 4px 0 #0369a1, 0 0 0 2px #7dd3fc;
+      --saved-bg: #14532d;
+      --saved-border: #4ade80;
+      --saved-text: #ffffff;
+    }
+
+    [data-theme="light"] {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-card-elevated: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #1e293b;
+      --text-muted: #334155;
+      --accent: #0284c7;
+      --accent-text: #ffffff;
+      --border-strong: #475569;
+      --border-focus: #0284c7;
+      --btn-bg: #ffffff;
+      --btn-hover: #e2e8f0;
+      --btn-shadow: 0 4px 0 #94a3b8, 0 0 0 2px var(--border-strong);
+      --btn-primary-shadow: 0 4px 0 #075985, 0 0 0 2px #0284c7;
+      --saved-bg: #dcfce7;
+      --saved-border: #15803d;
+      --saved-text: #052e16;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 1rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 640px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Header & Top Controls */
+    .practice-header {
+      background: var(--bg-card);
+      border: 2px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--bg-card-elevated);
+      color: var(--accent);
+      border: 2px solid var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 0.35rem 0 0.25rem;
+      font-size: 1.5rem;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    /* High-Contrast Tactile Buttons */
+    button {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      background-color: var(--btn-bg);
+      border: none;
+      border-radius: 10px;
+      padding: 0.75rem 1.1rem;
+      cursor: pointer;
+      box-shadow: var(--btn-shadow);
+      transition: transform 0.08s ease, background-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    button:hover {
+      background-color: var(--btn-hover);
+    }
+
+    button:active {
+      transform: translateY(2px);
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--border-focus);
+      outline-offset: 3px;
+    }
+
+    button.btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      box-shadow: var(--btn-primary-shadow);
+    }
+
+    button.btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    button[aria-pressed="true"].toggle-chip {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      box-shadow: var(--btn-primary-shadow);
+    }
+
+    button.btn-saved {
+      background-color: var(--saved-bg);
+      color: var(--saved-text);
+      box-shadow: 0 4px 0 #052e16, 0 0 0 2px var(--saved-border);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* Exercise Selector Pills */
+    .exercise-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.75rem;
+    }
+
+    /* Active Practice Card */
+    .practice-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border-bottom: 2px solid var(--bg-card-elevated);
+      padding-bottom: 0.9rem;
+    }
+
+    .step-counter {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .step-stage {
+      background: var(--bg-card-elevated);
+      border: 2px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1.35rem;
+      min-height: 185px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+
+    .step-prompt {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .step-detail {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--text-secondary); /* High contrast secondary line */
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-card-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 20%;
+      transition: width 0.25s ease;
+    }
+
+    .nav-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card-elevated);
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 2px solid var(--border-strong);
+    }
+
+    .status-note {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="practice-header">
+      <div class="header-top">
+        <span class="badge">Calm Rehearsal • Low Pressure</span>
+        <button id="themeToggle" type="button" aria-label="Switch color theme">
+          Light Mode
+        </button>
+      </div>
+      <div>
+        <h1>Grounding Practice Mode</h1>
+        <p class="subtitle">
+          Practice these steps while feeling steady so your body remembers the rhythm if reading becomes hard during an episode.
+        </p>
+      </div>
+      <div class="toolbar">
+        <button id="audioToggle" class="toggle-chip" type="button" aria-pressed="true">
+          Audio Read-Aloud: ON
+        </button>
+        <button id="autoPaceToggle" class="toggle-chip" type="button" aria-pressed="false">
+          Hands-Free Auto-Pace: OFF
+        </button>
+      </div>
+    </header>
+
+    <!-- Exercise Selection -->
+    <nav class="exercise-tabs" aria-label="Choose a grounding exercise">
+      <button type="button" class="exercise-tab toggle-chip" data-exercise="54321" aria-pressed="true">
+        5-4-3-2-1 Senses
+      </button>
+      <button type="button" class="exercise-tab toggle-chip" data-exercise="feet" aria-pressed="false">
+        Feet &amp; Chair Anchor
+      </button>
+      <button type="button" class="exercise-tab toggle-chip" data-exercise="breathing" aria-pressed="false">
+        4-6 Slow Exhale
+      </button>
+    </nav>
+
+    <!-- Active Guided Card -->
+    <section class="practice-card" aria-live="polite">
+      <div class="card-meta">
+        <span id="stepCounter" class="step-counter">Step 1 of 5</span>
+        <button id="saveExerciseBtn" type="button">
+          Save to "Saved" Page
+        </button>
+      </div>
+
+      <div class="progress-bar" aria-hidden="true">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="step-stage">
+        <h2 id="stepPrompt" class="step-prompt">Name 5 things you can see</h2>
+        <p id="stepDetail" class="step-detail">
+          Look around the room slowly. Notice five specific objects, shapes, or colors near you.
+        </p>
+      </div>
+
+      <div class="audio-controls">
+        <button id="speakNowBtn" type="button">Read Step Aloud</button>
+        <span id="paceStatus" class="status-note">Audio speaks each step automatically.</span>
+      </div>
+
+      <div class="nav-controls">
+        <button id="prevBtn" type="button">Previous Step</button>
+        <button id="nextBtn" class="btn-primary" type="button">Next Step</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const EXERCISES = {
+      "54321": {
+        id: "grounding-54321",
+        title: "5-4-3-2-1 Senses",
+        steps: [
+          {
+            prompt: "Name 5 things you can see",
+            detail: "Look around slowly. Name five specific objects, corners, or colors in front of you."
+          },
+          {
+            prompt: "Name 4 things you can feel",
+            detail: "Notice your back against the chair, your feet on the floor, or the texture of your clothes."
+          },
+          {
+            prompt: "Name 3 things you can hear",
+            detail: "Listen for three steady sounds nearby, such as a fan, distant traffic, or your own breathing."
+          },
+          {
+            prompt: "Name 2 things you can smell",
+            detail: "Take a gentle breath through your nose and notice two scents in the air or on your sleeve."
+          },
+          {
+            prompt: "Name 1 thing you can taste",
+            detail: "Notice one taste in your mouth, or take a small sip of cool water if it is within reach."
+          }
+        ]
+      },
+      "feet": {
+        id: "grounding-feet-anchor",
+        title: "Feet & Chair Anchor",
+        steps: [
+          {
+            prompt: "Sit down and let the chair hold you",
+            detail: "You do not have to hold yourself up. Let your shoulders drop and rest your weight back."
+          },
+          {
+            prompt: "Press both feet flat onto the floor",
+            detail: "Feel your heels and toes making solid contact with the ground beneath you."
+          },
+          {
+            prompt: "Rest your hands heavy on your thighs",
+            detail: "Notice the warmth and weight of your palms resting on your legs."
+          },
+          {
+            prompt: "Name where you are right now",
+            detail: "Say quietly or in your head: I am safe, I am sitting down, and this feeling will pass."
+          }
+        ]
+      },
+      "breathing": {
+        id: "grounding-4-6-breath",
+        title: "4-6 Slow Exhale",
+        steps: [
+          {
+            prompt: "Breathe in gently for 4 seconds",
+            detail: "Inhale through your nose: one, two, three, four."
+          },
+          {
+            prompt: "Breathe out slowly for 6 seconds",
+            detail: "Let the air leave slowly through your lips: one, two, three, four, five, six."
+          },
+          {
+            prompt: "Pause and drop your jaw",
+            detail: "Unclench your teeth and let your tongue rest softly at the bottom of your mouth."
+          },
+          {
+            prompt
