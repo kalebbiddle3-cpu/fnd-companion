@@ -14,8 +14,8 @@
 <meta name="apple-mobile-web-app-title" content="FND Companion">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
-:root{--bg:#f7f4ee;--card:#fff;--ink:#22302f;--muted:#5b6866;--brand:#2f6f6a;--brand2:#e7f1ef;--warm:#f2c48d;--warm2:#fbefe0;--line:#e3ddd2;--danger:#9b3b2f}
-@media (prefers-color-scheme:dark){:root{--bg:#141a19;--card:#1d2523;--ink:#eef2f0;--muted:#c4d0cd;--brand:#7cc2b9;--brand2:#22322f;--warm:#e9b47a;--warm2:#3a2f22;--line:#42524e;--danger:#f0a090}}
+:root{--bg:#f7f4ee;--card:#fff;--ink:#22302f;--muted:#5b6866;--brand:#2f6f6a;--brand2:#e7f1ef;--warm:#f2c48d;--warm2:#fbefe0;--line:#e3ddd2;--danger:#9b3b2f;--shadow:0 2px 6px rgba(0,0,0,.07)}
+@media (prefers-color-scheme:dark){:root{--bg:#141a19;--card:#1d2523;--ink:#eef2f0;--muted:#c7d3d0;--brand:#7cc2b9;--brand2:#283c38;--warm:#e9b47a;--warm2:#3a2f22;--line:#435551;--danger:#f0a090;--shadow:0 2px 8px rgba(0,0,0,.38)}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -29,16 +29,16 @@ h3{font-size:18px;margin:16px 0 6px}
 p{margin:6px 0}
 .muted{color:var(--muted)}
 .small{font-size:15px}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border-radius:16px;border:1.5px solid transparent;background:var(--brand);color:#fff;font-size:19px;font-weight:650;padding:12px 16px;cursor:pointer;text-decoration:none}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border-radius:16px;border:1.5px solid var(--brand);background:var(--brand);color:#fff;font-size:19px;font-weight:650;padding:12px 16px;cursor:pointer;text-decoration:none;box-shadow:var(--shadow)}
 @media (prefers-color-scheme:dark){.btn{color:#0f1817}}
-.btn.alt{background:var(--brand2);color:var(--ink);border-color:var(--line)}
+.btn.alt{background:var(--brand2);color:var(--ink);border:1.5px solid var(--line);box-shadow:var(--shadow)}
 .btn.warm{background:var(--warm);color:#2b1d0d}
-.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink);box-shadow:var(--shadow)}
 .row{display:flex;gap:10px}.row>*{flex:1}
 .sos{background:var(--warm);color:#2b1d0d;border-radius:22px;padding:18px;display:block;width:100%;border:0;text-align:left;font:inherit;cursor:pointer;margin:8px 0}
 .sos b{font-size:22px;display:block}
-.tile{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;font:inherit;color:inherit;cursor:pointer;min-height:64px}
+.tile{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;font:inherit;color:inherit;cursor:pointer;min-height:64px;box-shadow:var(--shadow)}
 .tile.big{border:2px solid var(--brand);padding:20px 16px}
 .tile .ic{font-size:30px;width:44px;text-align:center}
 .tile .t{font-weight:700;font-size:19px}
@@ -47,7 +47,7 @@ p{margin:6px 0}
 .grid2 .tile{margin:0;flex-direction:column;align-items:flex-start;gap:4px}
 .grid2 .tile .ic{width:auto;font-size:26px}
 .grid2 .tile .t{font-size:16px}
-.ex{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin:8px 0;font:inherit;color:inherit;min-height:60px;cursor:pointer;text-decoration:none}
+.ex{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin:8px 0;font:inherit;color:inherit;min-height:60px;cursor:pointer;text-decoration:none;box-shadow:var(--shadow)}
 .ex .t{flex:1;font-weight:600}
 .pill{font-size:13px;background:var(--brand2);border-radius:99px;padding:3px 10px;color:var(--ink);white-space:nowrap}
 ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:8px 0}
@@ -61,7 +61,7 @@ ol.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:34
 .timer .clock{font-size:52px;font-variant-numeric:tabular-nums;font-weight:700;margin:6px 0}
 .breath{width:160px;height:160px;border-radius:50%;margin:10px auto;background:radial-gradient(circle,var(--brand2),var(--brand));transform:scale(.55);transition:transform 5s ease-in-out;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
 .breath.in{transform:scale(1)}
-.fav{background:none;border:2px solid var(--line);border-radius:14px;min-height:48px;min-width:48px;font-size:22px;cursor:pointer;color:var(--ink)}
+.fav{background:var(--brand2);border:2px solid var(--brand);border-radius:14px;min-height:48px;padding:0 14px;font-size:16px;font-weight:650;cursor:pointer;color:var(--ink);white-space:nowrap;flex-shrink:0;box-shadow:var(--shadow)}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav.tabs button{flex:1;background:none;border:0;min-height:64px;font:inherit;font-size:14px;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
 nav.tabs button span{font-size:22px}
@@ -84,7 +84,7 @@ label{display:block;font-weight:650;margin:14px 0 6px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:16px;z-index:9;max-width:90%;text-align:center}
 .sosmode{text-align:center}
-.sosmode .big{font-size:28px;line-height:1.35;font-weight:650;min-height:180px;display:flex;align-items:center;justify-content:center;padding:10px}
+.sosmode .big{font-size:28px;line-height:1.35;font-weight:650;min-height:180px;display:flex;align-items:center;justify-content:center;padding:10px}.sosmode .sub{font-size:18px;color:var(--muted);line-height:1.45;margin:8px 0}
 .private{display:flex;gap:8px;align-items:center;background:var(--brand2);border-radius:12px;padding:10px 12px;font-size:15px}
 .disc{font-size:15px;color:var(--muted)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
@@ -430,7 +430,7 @@ function home(){
   const uname = userName();
   app.innerHTML = `
   <p class="muted">${greet}${uname ? ', ' + esc(uname) : ''}. Go gently – small steps count.</p>
-  <button class="sos" onclick="location.hash='#/sos'"><b>🛟 I feel one coming</b>Step-by-step grounding, one thing at a time</button>
+  <button class="sos" onclick="location.hash='#/sos'"><b>🛟 I feel one coming</b>Step-by-step grounding, one thing at a time</button><button class="btn ghost" style="margin-top:8px" onclick="location.hash='#/sos/practice'">Practice grounding (when feeling well)</button>
   <button class="tile" onclick="location.hash='#/practice'"><span class="ic">🧘</span><span><span class="t">Grounding practice mode</span><br><span class="d">Calm rehearsal with optional audio read-aloud</span></span></button>
   <div class="row" style="margin:10px 0">
     <button class="btn alt" onclick="quickLog('tremor')">〰️ Log tremor</button>
@@ -538,7 +538,7 @@ function category(id){
   const list = EX.filter(e => e.cats.includes(id));
   const f = favs();
   app.innerHTML = `<p class="muted">${c.blurb}</p>
-  ${id==='seizure' ? `<button class="sos" onclick="location.hash='#/sos'"><b>🛟 I feel one coming</b>Start the guided grounding routine</button>
+  ${id==='seizure' ? `<button class="sos" onclick="location.hash='#/sos'"><b>🛟 I feel one coming</b>Start the guided grounding routine</button><button class="btn ghost" style="margin-top:8px" onclick="location.hash='#/sos/practice'">Practice grounding (when feeling well)</button>
      <button class="tile" onclick="location.hash='#/practice'"><span class="ic">🧘</span><span><span class="t">Practice grounding ahead of time</span><br><span class="d">Rehearse with audio read-aloud when calm</span></span></button>
      <button class="btn ghost" onclick="location.hash='#/others'">🤝 Show people nearby what to do</button>` : ''}
   <button class="btn alt" style="margin-top:10px" onclick="location.hash='#/suggest/${id}'">✨ Pick one for me</button>
@@ -554,7 +554,7 @@ function exercise(id, fromSuggest){
   <div class="card">
     <div style="display:flex;gap:10px;align-items:flex-start">
       <h2 style="margin:0;flex:1">${esc(e.title)}</h2>
-      <button class="fav" id="favbtn" aria-label="${isFav?'Remove from saved':'Save'}" onclick="toggleFav('${id}')">${isFav?'⭐':'☆'}</button>
+      <button class="fav" id="favbtn" aria-label="${isFav?'Remove from saved':'Save'}" onclick="toggleFav('${id}')">${isFav?'⭐ Saved':'☆ Save exercise'}</button>
     </div>
     <p class="muted">${esc(e.why)}</p>
     <ol class="steps">${e.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
@@ -571,7 +571,7 @@ function exercise(id, fromSuggest){
 function toggleFav(id){
   let f = favs(); const has = f.includes(id);
   f = has ? f.filter(x=>x!==id) : [...f, id]; LS.set('favs', f);
-  const b = $('#favbtn'); if (b){ b.textContent = has ? '☆' : '⭐'; }
+  const b = $('#favbtn'); if (b){ b.textContent = has ? '☆ Save exercise' : '⭐ Saved'; }
   toast(has ? 'Removed from saved' : 'Saved ⭐');
 }
 
@@ -624,20 +624,20 @@ const SOS = [
   {t:'Count backwards from 100 in sevens.', s:'100… 93… 86… 79… (fours or threes is fine too)'},
   {t:'Still here? Keep going – talk to someone, sing a song, or play a game on your phone.', s:'Each time you get through a warning, you\u2019re practising control.'}
 ];
-function sos(){
-  header('Grounding', true); setTab('t-home'); sosStep = 0; drawSos();
+let sosPractice=false, sosAll=false; function sos(practice){ sosPractice=!!practice; sosAll=false;
+  header(sosPractice ? 'Practice grounding' : 'Grounding', true); setTab('t-home'); sosStep = 0; drawSos();
 }
 function drawSos(){
   stopTimers();
   const st = SOS[sosStep], last = sosStep === SOS.length-1, c = contact();
-  app.innerHTML = `<div class="sosmode">
+  if (sosAll){ app.innerHTML = `<div class="sosmode"><p class="muted small">${sosPractice ? 'Practice mode - no emergency' : 'All 11 grounding steps'}</p><button class="btn ghost" style="margin-bottom:10px" onclick="sosAll=false;drawSos()">Step-by-step view</button>${SOS.map((x,i)=>`<div class="card" style="text-align:left;margin-top:8px"><b>Step ${i+1}:</b> ${x.t}${x.s?`<p class="sub">${x.s}</p>`:''}</div>`).join('')}<button class="btn" style="margin-top:12px" onclick="sosDone()">${sosPractice?'Finish practice':'I\u2019m OK now'}</button></div>`; return; } app.innerHTML = `<div class="sosmode">${sosPractice?'<p class="muted small">Practice mode - no emergency</p><button class="btn ghost" style="margin-bottom:8px" onclick="sosAll=true;drawSos()">See all 11 steps at once</button>':''}
     <p class="muted small">Step ${sosStep+1} of ${SOS.length}</p>
     <div class="big"><div>${st.t}</div></div>
     ${st.breath ? `<div class="breath" id="breath">…</div>` : ''}
-    <p class="muted">${st.s}</p>
+    <p class="sub">${st.s}</p>
     <div class="row" style="margin-top:14px">
       ${sosStep>0 ? `<button class="btn ghost" onclick="sosStep--;drawSos()">‹ Back</button>` : ''}
-      ${last ? `<button class="btn" onclick="sosDone()">I\u2019m OK now</button>` : `<button class="btn" onclick="sosStep++;drawSos()">Next ›</button>`}
+      ${last ? `<button class="btn" onclick="sosDone()">${sosPractice?'Finish practice':'I\u2019m OK now'}</button>` : `<button class="btn" onclick="sosStep++;drawSos()">Next ›</button>`}
     </div>
     ${c.phone ? `<div class="row" style="margin-top:10px"><a class="btn warm" href="${smsLink(c.phone)}">💬 Text ${esc(c.name||'my person')}</a><a class="btn alt" href="tel:${esc(c.phone)}">📞 Call</a></div>` : ''}
     <button class="btn ghost" style="margin-top:10px" onclick="location.hash='#/others'">🤝 Show people nearby what to do</button>
@@ -650,7 +650,7 @@ function smsLink(phone){
   const body = encodeURIComponent(`${intro} I'm having FND warning signs and using my grounding steps. Could you check on me?`);
   return `sms:${phone.replace(/[^\d+]/g,'')}?body=${body}`;
 }
-function sosDone(){
+function sosDone(){ if (sosPractice){ stopTimers(); header('Practice complete', true); app.innerHTML = `<div class="card"><h2>Practice complete</h2><p>Nice work practising these steps while feeling well. Having them familiar makes them easier to reach for when you need them.</p><button class="btn" style="margin-top:8px" onclick="location.hash='#/'">Back to home</button></div>`; return; }
   stopTimers(); header('Well done', true);
   app.innerHTML = `<div class="card"><h2>Well done for getting through that 🌿</h2>
   <p>Take a moment. Have some water, and rest if you need to.</p>
@@ -662,7 +662,7 @@ function sosDone(){
 
 function others(){
   header('For people nearby', true); setTab('t-home');
-  app.innerHTML = `<div class="card" style="font-size:20px">
+  app.innerHTML = `<div class="card" style="font-size:15px;margin-bottom:10px">Emergency details set to: <b>${esc(emergency().name)} (${esc(emergency().num)})</b> — <a href="#/about">Change if travelling</a></div><div class="card" style="font-size:20px">
   <p><b>I have functional (dissociative) seizures.</b> They look frightening, but they are not epilepsy and are not usually dangerous.</p>
   <h3>Please:</h3>
   <ol class="steps">
@@ -674,7 +674,7 @@ function others(){
   </ol>
   <h3>Call ${esc(emergency().num)} (emergency) if:</h3>
   <p>I\u2019m injured, I have trouble breathing, it\u2019s very different from my usual episodes, or you\u2019re unsure.</p>
-  ${emergencyButtons()}
+  ${emergencyButtons()}<h3>What you can say to help (read calmly aloud)</h3><ul class="steps"><li>"You're safe. I'm right here with you."</li><li>"Take your time. There's no rush."</li><li>"Can you feel your feet on the floor?"</li><li>"Listen to the sound of my voice."</li><li>"Breathe in slowly... and let it out."</li><li>"You're doing fine. It's okay to rest."</li></ul>
   ${contact().phone ? `<a class="btn alt" style="margin-top:10px" href="tel:${esc(contact().phone)}">📞 Call ${esc(contact().name||'my contact')}</a>` : ''}
   <a class="btn ghost" style="margin-top:10px" href="#/about">Wrong emergency number? Change country</a>
   </div>
@@ -870,7 +870,7 @@ function route(){
     case 'try': exercise(p[2], p[1]); break;
     case 'suggest': p[1] ? suggestFrom(p[1]) : suggest(); break;
     case 'practice': practice(p[1]); break;
-    case 'sos': sos(); break;
+    case 'sos': sos(p[1]==='practice'); break;
     case 'others': others(); break;
     case 'new': newTo(); break;
     case 'log': p[1]==='edit' ? editLog(p[2]) : logView(); break;
