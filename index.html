@@ -443,6 +443,7 @@ function home(){
   <div class="grid2">${CATS.filter(c=>!c.primary).map(c => `<button class="tile" onclick="location.hash='#/cat/${c.id}'"><span class="ic">${c.icon}</span><span class="t">${c.name}</span></button>`).join('')}</div>
   <button class="tile" onclick="location.hash='#/new'"><span class="ic">🌱</span><span><span class="t">New to FND?</span><br><span class="d">A gentle introduction and trusted links</span></span></button>
   <button class="tile" onclick="location.hash='#/others'"><span class="ic">🤝</span><span><span class="t">For people around me</span><br><span class="d">What to do if I have a seizure</span></span></button>
+    <a class="tile" style="text-decoration:none" href="mailto:kalebbiddle3@gmail.com?subject=FND%20Companion%20Feedback"><span class="ic">💬</span><span><span class="t">Send feedback</span><br><span class="d">Share an idea or report a bug</span></span></a>
   <p class="disc">General information, not medical advice. Work with your neurologist or physio. For new or worsening symptoms, seek urgent care. <a href="#/about">More</a></p>`;
 }
 
@@ -856,6 +857,7 @@ function about(){
   <label for="cp">Phone number</label><input id="cp" type="tel" inputmode="tel" value="${esc(c.phone)}" placeholder="e.g. 312 555 0123">
   <button class="btn" style="margin-top:12px" onclick="LS.set('contact',{name:$('#cn').value.trim(),phone:$('#cp').value.trim()});toast('Saved ✓')">Save</button></div>
   <div class="card"><h3 style="margin-top:0">Your privacy</h3><p>Saved exercises, your symptom log, your support contact and your emergency number are kept only in this browser on this phone. Nothing is sent anywhere. Clearing browser data will erase them – export your log now and then.</p> <p><a href="privacy.html">Read the full privacy policy</a></p></div>
+    <div class="card"><h3 style="margin-top:0">Send feedback</h3><p class="muted small">Spotted a bug or have an idea? Send a quick note to the developer.</p><a class="btn alt" href="mailto:kalebbiddle3@gmail.com?subject=FND%20Companion%20Feedback">💬 Send feedback</a></div>
   <div class="card"><h3 style="margin-top:0">Add to home screen</h3><p class="small">FND Companion is a free web app (not on the App Store or Google Play yet). You can save it to your phone like an app:<br><b>Android (Chrome):</b> tap ⋮ menu → <i>Install app</i> or <i>Add to Home screen</i>.<br><b>iPhone (Safari):</b> tap Share → <i>Add to Home Screen</i>.</p></div>
   <div class="card"><h3 style="margin-top:0">Sources</h3><div class="src">${Object.values(SRC).map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join('<br>')}</div></div>`;
 }
