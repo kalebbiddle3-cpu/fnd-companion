@@ -22,6 +22,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 -apple-system,
 a{color:var(--brand)}
 header{padding:calc(14px + env(safe-area-inset-top)) 18px 8px;display:flex;align-items:center;gap:10px}
 header h1{font-size:20px;margin:0;font-weight:700;flex:1}
+.em-pill{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 12px;border-radius:99px;background:var(--warm);color:#2b1d0d;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0;box-shadow:var(--shadow)}
 .back{background:none;border:0;color:var(--brand);font-size:18px;min-height:48px;padding:0 6px;font-weight:600}
 main{padding:4px 16px 24px;max-width:640px;margin:0 auto}
 h2{font-size:22px;margin:18px 0 8px}
@@ -370,7 +371,12 @@ let timerInt = null, breathInt = null, sosStep = 0, sosPractice = false, sosAll 
 
 function toast(msg){ const t = document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(), 2400); }
 function stopTimers(){ clearInterval(timerInt); clearInterval(breathInt); timerInt = breathInt = null; }
-function header(title, back){ $('#hdr').innerHTML = (back ? `<button class="back" onclick="goBack()">‹ Back</button>` : '') + `<h1>${esc(title)}</h1>`; }
+function header(title, back){
+  const em = emergency();
+  $('#hdr').innerHTML = (back ? `<button class="back" onclick="goBack()">‹ Back</button>` : '')
+    + `<h1>${esc(title)}</h1>`
+    + `<a class="em-pill" href="tel:${esc(em.num)}" aria-label="Call emergency ${esc(em.num)}">📞 ${esc(em.num)}</a>`;
+}
 function goBack(){ if (history.length > 1) history.back(); else location.hash = '#/'; }
 function setTab(id){ document.querySelectorAll('nav.tabs a').forEach(a => a.classList.toggle('on', a.id === id)); }
 
@@ -386,25 +392,24 @@ function home(){
   const uname = userName();
   const hideGuide = LS.get('hideGuide', false);
   const guideCard = hideGuide
-    ? `<p class="small muted" style="margin:-4px 0 12px"><a href="#/" onclick="toggleGuide(true);return false">Show app guide (what everything does)</a></p>`
-    : `<div class="card" style="background:var(--brand2);border-color:var(--brand)">
-        <h2 style="margin:0 0 6px;font-size:19px">New here? What this app does 🌱</h2>
-        <p class="small" style="margin:0 0 8px">If you were just diagnosed with FND, start with <b>New to FND?</b> below—it explains what FND is in plain words.</p>
-        <p class="small" style="margin:0 0 8px"><b>Grounding</b> = calm exercises to help your brain refocus before or during an episode.<br><b>Log</b> = private tracker on your phone.<br><b>Saved</b> = your favorite exercises.<br><b>About</b> = emergency number &amp; settings.</p>
+    ? `<p class="small muted" style="margin:6px 0 4px"><a href="#/" onclick="toggleGuide(true);return false">Show new-user guide 🌱</a></p>`
+    : `<details class="card" style="background:var(--brand2);border-color:var(--brand);padding:12px 14px;margin:8px 0">
+        <summary style="font-weight:700;font-size:16px;cursor:pointer">New here? What this app does 🌱</summary>
+        <p class="small" style="margin:8px 0"><b>Grounding</b> = calm exercises before or during an episode · <b>Log</b> = private tracker · <b>Saved</b> = favorites · <b>About</b> = emergency number &amp; settings.</p>
         <div class="row">
-          <button class="btn" onclick="location.hash='#/new'">🌱 Start: New to FND?</button>
-          <button class="btn ghost" onclick="toggleGuide(false)">Hide guide</button>
+          <button class="btn" onclick="location.hash='#/new'">🌱 New to FND?</button>
+          <button class="btn ghost" onclick="toggleGuide(false)">Hide</button>
         </div>
-      </div>`;
+      </details>`;
   app.innerHTML = `
-  <p class="muted">${greet}${uname ? ', ' + esc(uname) : ''}. Go gently – small steps count.</p>
-  ${guideCard}
+  <p class="muted" style="margin-bottom:6px">${greet}${uname ? ', ' + esc(uname) : ''}. Go gently – small steps count.</p>
   <button class="sos" onclick="location.hash='#/sos'"><b>🛟 I feel one coming</b>Step-by-step grounding, one thing at a time</button>
-  <button class="btn alt" style="margin:6px 0 10px" onclick="location.hash='#/sos/practice'">🧘 Practice grounding (when feeling well)</button>
-  <div class="row" style="margin:10px 0">
+  <button class="btn alt" style="margin:6px 0 8px" onclick="location.hash='#/sos/practice'">🧘 Practice grounding (when feeling well)</button>
+  <div class="row" style="margin:8px 0">
     <button class="btn alt" onclick="quickLog('tremor')">〰️ Log tremor</button>
     <button class="btn alt" onclick="quickLog('seizure')">🛟 Log seizure</button>
   </div>
+  ${guideCard}
   <h2>Your main symptoms</h2>
   ${CATS.filter(c=>c.primary).map(c => `<button class="tile big" onclick="location.hash='#/cat/${c.id}'"><span class="ic">${c.icon}</span><span><span class="t">${c.name}</span><br><span class="d">${c.blurb}</span></span></button>`).join('')}
   <button class="btn" style="margin-top:14px" onclick="location.hash='#/suggest'">✨ Suggest an exercise for me</button>
@@ -587,9 +592,22 @@ function others(){
   <p>I\u2019m injured, I have trouble breathing, it\u2019s very different from my usual episodes, or you\u2019re unsure.</p>
   ${emergencyButtons()}
   ${contact().phone ? `<a class="btn alt" style="margin-top:10px" href="tel:${esc(contact().phone)}">📞 Call ${esc(contact().name||'my contact')}</a>` : ''}
+  <button class="btn alt" style="margin-top:10px" onclick="shareOthers()">📤 Share this guide</button>
   <a class="btn ghost" style="margin-top:10px" href="#/about">Wrong country or travelling? Change number</a>
   </div>
   <div class="src">Source: <a href="${SRC.seiz[1]}" target="_blank" rel="noopener">${SRC.seiz[0]}</a>. When to call for emergency help is general safety advice – follow any personal plan from your neurologist.</div>`;
+}
+function shareOthers(){
+  const em = emergency(), c = contact(), n = userName();
+  const text = `${n ? n + ' — ' : ''}FND Seizure Guide (What to do):\n`
+    + `I have functional (dissociative) seizures. They look frightening, but they are not epilepsy and are not usually dangerous.\n\n`
+    + `Please:\n1. Stay calm and supportive.\n2. Give me space and move hard objects away.\n3. Do NOT put anything in my mouth.\n4. Speak calmly while it settles.\n5. Encourage me to get back up when ready.\n\n`
+    + `Emergency (${em.name}): ${em.num}`
+    + (c.phone ? `\nSupport contact${c.name ? ' (' + c.name + ')' : ''}: ${c.phone}` : '')
+    + `\n\nOpen guide: https://kalebbiddle3-cpu.github.io/fnd-companion/#/others`;
+  if (navigator.share) navigator.share({title:'FND Seizure Guide', text}).catch(()=>{});
+  else if (navigator.clipboard) navigator.clipboard.writeText(text).then(()=>toast('Guide copied to clipboard ✓')).catch(()=>toast('Copy failed'));
+  else toast('Sharing not supported on this browser');
 }
 
 function newTo(){
@@ -636,14 +654,15 @@ function logView(){
     <button class="btn ghost" style="margin-top:10px" onclick="downloadCSV()">⬇️ Download CSV</button></div>
   <div class="card"><h3 style="margin-top:0">Backup &amp; restore</h3>
     <p class="muted small">Save a backup file to move your log to another device, or restore an earlier backup.</p>
-    <button class="btn ghost" onclick="exportBackup()">💾 Export JSON backup</button>
-    <button class="btn ghost" style="margin-top:10px" onclick="$('#impfile').click()">📥 Restore JSON backup</button>
+    <button class="btn ghost" onclick="exportBackup()">💾 Save a backup file</button>
+    <button class="btn ghost" style="margin-top:10px" onclick="$('#impfile').click()">📂 Restore from a backup file</button>
     <input id="impfile" type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></div>
   <h2>History</h2>
   ${l.length ? l.map(e => `<div class="log-item"><span style="font-size:24px">${TYPES[e.type]?.icon||'•'}</span><div class="t"><b>${TYPES[e.type]?.label||e.type}</b><br><span class="muted small">${fmtDate(e.ts)}${e.sev?` · severity ${e.sev}/5`:''}${e.dur?` · ${esc(e.dur)}`:''}${e.trig?` · ${esc(e.trig)}`:''}</span>${e.note?`<br><span class="small">${esc(e.note)}</span>`:''}</div><button class="fav" aria-label="Edit" onclick="location.hash='#/log/edit/${e.id}'">✏️</button></div>`).join('') : '<p class="muted">Nothing logged yet.</p>'}`;
 }
 function weekStart(ts){ const d = new Date(ts); d.setHours(0,0,0,0); const day = (d.getDay()+6)%7; d.setDate(d.getDate()-day); return d.getTime(); }
 function weekly(l){
+  if (!l.length) return `<p class="muted small" style="margin:0">Your 8-week trend will appear here once you log your first entry.</p>`;
   const now = weekStart(Date.now()), W = 7*864e5, weeks = [];
   for (let i=7;i>=0;i--){ const s = now - i*W; weeks.push({s, tr:0, sz:0, wa:0}); }
   l.forEach(e => { const w = weeks.find(w => e.ts >= w.s && e.ts < w.s + W + 36e5*2); if (w){ if(e.type==='tremor')w.tr++; else if(e.type==='seizure')w.sz++; else w.wa++; } });
@@ -751,6 +770,7 @@ function about(){
   <p><b>Seek urgent medical care (call ${esc(emergency().num)})</b> for new, different or rapidly worsening symptoms, an injury, or if you\u2019re ever unsure.</p></div>
   <div class="card"><h3 style="margin-top:0">Emergency number</h3>
   <p>Your emergency number is <b>${esc(em.num)}</b>${em.alt ? ` (or ${esc(em.alt)})` : ''}.</p>
+  <div style="margin:10px 0">${emergencyButtons()}</div>
   ${em.guessed ? `<p class="muted small">This was guessed from your phone\u2019s settings. If it is wrong, choose your country below and tap Save.</p>` : ''}
   <label for="ecountry">Country</label>
   <select id="ecountry" onchange="$('#ecustomwrap').style.display = this.value==='OTHER' ? '' : 'none'">
