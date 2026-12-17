@@ -595,6 +595,11 @@ function others(){
   <button class="btn alt" style="margin-top:10px" onclick="shareOthers()">📤 Share this guide</button>
   <a class="btn ghost" style="margin-top:10px" href="#/about">Wrong country or travelling? Change number</a>
   </div>
+  <div class="card">
+    <h3 style="margin-top:0">More guides for loved ones</h3>
+    <a class="ex" href="https://healinghorizonsfnd.ca/explaining-fnd-to-others/" target="_blank" rel="noopener"><span class="t">Explaining FND to Others (Healing Horizons)</span></a>
+    <a class="ex" href="https://healinghorizonsfnd.ca/caregivers-families-resources/" target="_blank" rel="noopener"><span class="t">Caregivers &amp; Families Resources (Healing Horizons)</span></a>
+  </div>
   <div class="src">Source: <a href="${SRC.seiz[1]}" target="_blank" rel="noopener">${SRC.seiz[0]}</a>. When to call for emergency help is general safety advice – follow any personal plan from your neurologist.</div>`;
 }
 function shareOthers(){
@@ -625,6 +630,8 @@ function newTo(){
   <a class="ex" href="https://www.fndaction.org.uk/" target="_blank" rel="noopener"><span class="t">FND Action – patient-led charity &amp; support groups</span></a>
   <a class="ex" href="https://healinghorizonsfnd.ca/" target="_blank" rel="noopener"><span class="t">Healing Horizons for FND – global resources, guides &amp; support</span></a>
   <a class="ex" href="https://healinghorizonsfnd.ca/coping-menus/" target="_blank" rel="noopener"><span class="t">61 Free FND Coping Menus (Healing Horizons)</span></a>
+  <a class="ex" href="https://healinghorizonsfnd.ca/daily-living-with-fnd/" target="_blank" rel="noopener"><span class="t">Daily Living with FND (Healing Horizons)</span></a>
+  <a class="ex" href="https://healinghorizonsfnd.ca/common-symptoms-of-fnd/" target="_blank" rel="noopener"><span class="t">Common Symptoms of FND (Healing Horizons)</span></a>
   <a class="ex" href="mailto:info@healinghorizonsfnd.ca"><span class="t">Contact Healing Horizons: info@healinghorizonsfnd.ca</span></a>
   <a class="ex" href="https://www.fndhope.org/wp-content/uploads/2023/04/Final-Print-FND-Hope-Patient-Booklet.pdf" target="_blank" rel="noopener"><span class="t">FND Hope patient booklet (PDF)</span></a>
   ${localGroups()}
@@ -651,7 +658,8 @@ function logView(){
   <div class="card"><h3 style="margin-top:0">Last 8 weeks</h3>${weekly(l)}</div>
   <div class="card"><h3 style="margin-top:0">Share with your doctor</h3>
     <button class="btn alt" onclick="shareText()">📤 Share / copy summary</button>
-    <button class="btn ghost" style="margin-top:10px" onclick="downloadCSV()">⬇️ Download CSV</button></div>
+    <button class="btn ghost" style="margin-top:10px" onclick="downloadCSV()">⬇️ Download CSV</button>
+    <a class="ex" style="margin-top:10px" href="https://healinghorizonsfnd.ca/healthcare-medical-appointments/" target="_blank" rel="noopener"><span class="t">Appointment prep &amp; scripts (Healing Horizons)</span></a></div>
   <div class="card"><h3 style="margin-top:0">Backup &amp; restore</h3>
     <p class="muted small">Save a backup file to move your log to another device, or restore an earlier backup.</p>
     <button class="btn ghost" onclick="exportBackup()">💾 Save a backup file</button>
