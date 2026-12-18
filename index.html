@@ -14,8 +14,8 @@
 <meta name="apple-mobile-web-app-title" content="FND Companion">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
-:root{--bg:#f7f4ee;--card:#fff;--ink:#22302f;--muted:#4d5a58;--brand:#2f6f6a;--brand2:#e7f1ef;--warm:#f2c48d;--warm2:#fbefe0;--line:#d5cec1;--danger:#9b3b2f;--shadow:0 2px 6px rgba(0,0,0,.07)}
-@media (prefers-color-scheme:dark){:root{--bg:#141a19;--card:#1d2523;--ink:#eef2f0;--muted:#c7d3d0;--brand:#7cc2b9;--brand2:#283c38;--warm:#e9b47a;--warm2:#3a2f22;--line:#435551;--danger:#f0a090;--shadow:0 2px 8px rgba(0,0,0,.38)}}
+:root{--bg:#f7f4ee;--card:#fff;--ink:#22302f;--muted:#4d5a58;--brand:#2f6f6a;--brand2:#e7f1ef;--warm:#f2c48d;--warm2:#fbefe0;--wa:#8cb89f;--line:#d5cec1;--danger:#9b3b2f;--shadow:0 2px 6px rgba(0,0,0,.07)}
+@media (prefers-color-scheme:dark){:root{--bg:#141a19;--card:#1d2523;--ink:#eef2f0;--muted:#c7d3d0;--brand:#7cc2b9;--brand2:#283c38;--warm:#e9b47a;--warm2:#3a2f22;--wa:#7ab093;--line:#435551;--danger:#f0a090;--shadow:0 2px 8px rgba(0,0,0,.38)}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:calc(96px + max(10px, env(safe-area-inset-bottom)))}
@@ -81,8 +81,8 @@ label{display:block;font-weight:650;margin:14px 0 6px}
 .bars{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:10px}
 .bars .b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--muted)}
 .bars .stack{width:100%;display:flex;flex-direction:column-reverse;border-radius:6px;overflow:hidden;min-height:2px;background:var(--line)}
-.bars .tr{background:var(--brand)}.bars .sz{background:var(--warm)}
-.legend{display:flex;gap:14px;font-size:14px;color:var(--muted);margin-top:6px}
+.bars .tr{background:var(--brand)}.bars .sz{background:var(--warm)}.bars .wa{background:var(--wa)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:14px;color:var(--muted);margin-top:6px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:16px;z-index:9;max-width:90%;text-align:center}
 .sosmode{text-align:center}
@@ -674,11 +674,11 @@ function weekly(l){
   const now = weekStart(Date.now()), W = 7*864e5, weeks = [];
   for (let i=7;i>=0;i--){ const s = now - i*W; weeks.push({s, tr:0, sz:0, wa:0}); }
   l.forEach(e => { const w = weeks.find(w => e.ts >= w.s && e.ts < w.s + W + 36e5*2); if (w){ if(e.type==='tremor')w.tr++; else if(e.type==='seizure')w.sz++; else w.wa++; } });
-  const max = Math.max(1, ...weeks.map(w => w.tr + w.sz));
+  const max = Math.max(1, ...weeks.map(w => w.tr + w.sz + w.wa));
   const cur = weeks[weeks.length-1];
   return `<p>This week: <b>${cur.tr}</b> tremor · <b>${cur.sz}</b> seizure · <b>${cur.wa}</b> warning-only</p>
-  <div class="bars">${weeks.map(w => `<div class="b"><div style="font-weight:700;color:var(--ink)">${w.tr+w.sz||''}</div><div class="stack" style="height:${(w.tr+w.sz)/max*80}%">${w.sz?`<div class="sz" style="flex:${w.sz}"></div>`:''}${w.tr?`<div class="tr" style="flex:${w.tr}"></div>`:''}</div><div>${new Date(w.s).toLocaleDateString([], {month:'numeric', day:'numeric'})}</div></div>`).join('')}</div>
-  <div class="legend"><span><i style="background:var(--brand)"></i>Tremor</span><span><i style="background:var(--warm)"></i>Seizure</span><span>(weeks start Monday)</span></div>`;
+  <div class="bars">${weeks.map(w => { const tot = w.tr+w.sz+w.wa; return `<div class="b"><div style="font-weight:700;color:var(--ink)">${tot||''}</div><div class="stack" style="height:${tot/max*80}%">${w.sz?`<div class="sz" style="flex:${w.sz}"></div>`:''}${w.tr?`<div class="tr" style="flex:${w.tr}"></div>`:''}${w.wa?`<div class="wa" style="flex:${w.wa}"></div>`:''}</div><div>${new Date(w.s).toLocaleDateString([], {month:'numeric', day:'numeric'})}</div></div>`; }).join('')}</div>
+  <div class="legend"><span><i style="background:var(--brand)"></i>Tremor</span><span><i style="background:var(--warm)"></i>Seizure</span><span><i style="background:var(--wa)"></i>Warning only</span><span>(weeks start Monday)</span></div>`;
 }
 const DURS = ['< 1 min','1–5 min','5–15 min','15–30 min','30+ min'];
 const TRIGS = ['Resting','Stress','Tired','Pain','Crowds','Poor sleep','Upsetting thoughts','Not sure'];
